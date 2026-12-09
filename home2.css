@@ -869,17 +869,15 @@ html.sd .seam-slash {
   .header-cta { padding: 7px 9px; font-size: .7rem; letter-spacing: .02em; }
 }
 
-/* Header: Get a quote button (beside Schedule a free call on desktop and tablets; first item in the menu row on phones) */
+/* Header: Get a quote button. Desktop: beside Schedule a free call. Tablets: both buttons beside the logo,
+   menu on its own row. Phones: a full-width button on its own row under the menu, so all five menu links
+   still fit and Schedule a free call stays next to the logo. */
 .site-header .header-quote { flex: none; }
 .site-header .header-quote + .header-cta { margin-left: -12px; }
-.nav .nav-quote { display: none; }
 @media (max-width: 900px) {
   .site-header .header-quote { margin-left: auto; }
 }
 @media (max-width: 600px) {
-  .site-header .header-quote { display: none; }
+  .site-header .header-quote { order: 4; flex: 1 1 100%; margin-left: 0; min-height: 36px; }
   .site-header .header-quote + .header-cta { margin-left: auto; }
-  .nav .nav-quote { display: block; }
-  .nav .nav-quote a { border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 6px; padding: 3px 10px; }
-  .nav .nav-quote a::after { display: none; }
 }

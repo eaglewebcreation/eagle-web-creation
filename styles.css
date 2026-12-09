@@ -575,3 +575,24 @@ p { margin: 0; }
   .brand img { width: 120px; }
   .site-header .header-cta { padding: 0 9px; font-size: .74rem; }
 }
+
+/* Header: Get a quote button (beside Schedule a free call on desktop and tablets; first item in the menu row on phones) */
+.site-header .header-quote { flex: none; }
+.site-header .header-quote + .header-cta { margin-left: -12px; }
+.nav .nav-quote { display: none; }
+@media (max-width: 900px) {
+  .site-header .header-quote { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .site-header .header-quote { display: none; }
+  .site-header .header-quote + .header-cta { margin-left: auto; }
+  .nav .nav-quote { display: block; }
+  .nav .nav-quote a { border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 6px; padding: 3px 10px; }
+  .nav .nav-quote a::after { display: none; }
+}
+@media (min-width: 901px) {
+  /* Room for two header buttons beside the menu */
+  .site-header .wrap { column-gap: 16px; }
+  .site-header .header-quote { padding: 0 12px; }
+  .site-header .header-quote + .header-cta { margin-left: -6px; }
+}

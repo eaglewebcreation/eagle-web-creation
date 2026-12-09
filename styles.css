@@ -576,23 +576,58 @@ p { margin: 0; }
   .site-header .header-cta { padding: 0 9px; font-size: .74rem; }
 }
 
-/* Header: Get a quote button (beside Schedule a free call on desktop and tablets; first item in the menu row on phones) */
+/* Header: Get a quote button. Desktop: beside Schedule a free call. Tablets: both buttons beside the logo,
+   menu on its own row. Phones: in the Call / Text / Get a quote bar at the bottom of the screen (below). */
 .site-header .header-quote { flex: none; }
 .site-header .header-quote + .header-cta { margin-left: -12px; }
-.nav .nav-quote { display: none; }
 @media (max-width: 900px) {
   .site-header .header-quote { margin-left: auto; }
-}
-@media (max-width: 600px) {
-  .site-header .header-quote { display: none; }
-  .site-header .header-quote + .header-cta { margin-left: auto; }
-  .nav .nav-quote { display: block; }
-  .nav .nav-quote a { border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 6px; padding: 3px 10px; }
-  .nav .nav-quote a::after { display: none; }
 }
 @media (min-width: 901px) {
   /* Room for two header buttons beside the menu */
   .site-header .wrap { column-gap: 16px; }
   .site-header .header-quote { padding: 0 12px; }
   .site-header .header-quote + .header-cta { margin-left: -6px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  /* Small laptops: logo, menu and two buttons don't fit on one row, so use the tablet layout
+     (buttons beside the logo, menu on its own row) instead of letting Schedule a free call wrap alone */
+  .site-header nav { order: 3; flex: 1 1 100%; margin-left: 0; }
+  .site-header .header-quote { margin-left: auto; }
+}
+
+/* Phones: Call / Text / Get a quote bar fixed to the bottom of the screen. It replaces the header's
+   Get a quote button on phones, so the header keeps its logo, Schedule a free call and all five menu links.
+   The page gets matching bottom padding so the bar never covers the footer, and the bar hides while
+   someone is typing in a form so it can't sit over the field above the keyboard. */
+.mobile-bar { display: none; }
+@media (max-width: 600px) {
+  .site-header .header-quote { display: none; }
+  .site-header .header-quote + .header-cta { margin-left: auto; }
+  .mobile-bar {
+    display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, .96); border-top: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .6);
+  }
+  .mobile-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 8px;
+    border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 6px; color: #fff; text-decoration: none;
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    font-size: .95rem; line-height: 1; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-bar a:active { background: rgba(255, 255, 255, .12); }
+  .mobile-bar svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .mobile-bar .mobile-bar-quote { background: var(--blue); border-color: var(--blue); }
+  .mobile-bar .mobile-bar-quote:active { background: var(--blue-hover); }
+  .mobile-bar a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  body { padding-bottom: calc(63px + env(safe-area-inset-bottom)); }
+  .is-typing .mobile-bar { display: none; }
+  .is-typing body { padding-bottom: 0; }
+}
+@media (max-width: 340px) {
+  .mobile-bar { gap: 6px; padding-inline: 8px; }
+  .mobile-bar a { font-size: .86rem; gap: 5px; letter-spacing: .04em; }
+  .mobile-bar svg { width: 16px; height: 16px; }
 }

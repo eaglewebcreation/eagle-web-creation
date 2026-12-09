@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallgrass Plumbing Co. (sample site)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one copper pipe runs down the left edge and fills with water as you scroll; chunky outlined blocks sit beside it. */
+:root{
+  --navy:#0f2233; --navy2:#16324a; --cream:#f3ead8; --copper:#c9733a; --water:#4fc3e8; --sun:#ffd23f; --ink:#0a1622;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rail:56px; --p:0; --f:0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;padding-left:var(--rail)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,4vw)}
+section{padding-block:72px}
+.block{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:14px}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--sun)}
+
+/* signature pipe */
+.pipe{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:20;background:var(--ink);display:flex;justify-content:center}
+.pipe .tube{position:relative;width:22px;height:100%;background:#1d2b38;border-inline:4px solid var(--copper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 118px,rgba(201,115,58,.9) 118px 128px)}
+.pipe .water{position:absolute;left:0;right:0;top:0;height:calc(var(--p)*100%);background:linear-gradient(to bottom,#2a8fbd,var(--water));mix-blend-mode:screen}
+.pipe .drop{position:absolute;left:50%;top:calc(var(--p)*100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--water);box-shadow:0 0 14px var(--water)}
+.pipe .valve{position:absolute;top:96px;left:50%;width:44px;height:44px;margin-left:-22px;transform:rotate(calc(var(--p)*720deg))}
+
+.ribbon{background:var(--sun);color:var(--ink);font-size:.8rem;font-weight:700;text-align:center;padding:6px 12px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo span{color:var(--water)}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--sun);color:var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.alt{background:var(--cream)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+
+.hero{padding-block:40px 80px}
+.hero h1{font-size:clamp(2.7rem,8.5vw,6.4rem)}
+.hero h1 em{font-style:normal;color:var(--water)}
+.hero .lede{font-size:1.2rem;max-width:34em;margin-top:22px;color:#d9cfbb}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--navy2);padding:8px 16px;border-radius:999px;font-weight:500;font-size:.92rem;margin-bottom:26px}
+.status i{width:10px;height:10px;border-radius:50%;background:#58e08a;box-shadow:0 0 0 0 #58e08a;animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(88,224,138,0)}}
+
+.services{background:var(--cream);color:var(--ink)}
+.services .eyebrow{color:var(--copper)}
+.services h2,.area h2,.steps h2,.prices h2,.reviews h2{font-size:clamp(2rem,5vw,3.4rem);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:36px}
+.card{padding:24px;background:#fff;transition:transform .15s}
+.card:hover{transform:rotate(-1deg) translateY(-4px)}
+.card:nth-child(3n+1){background:var(--water)} .card:nth-child(3n+2){background:var(--sun)} .card:nth-child(3n){background:#f6a56b}
+.card h3{font-size:1.4rem;margin-bottom:8px}
+.card p{font-size:.96rem}
+
+.board{background:var(--ink);padding:28px;margin-top:34px;border-color:var(--copper);box-shadow:6px 6px 0 var(--copper)}
+.toggle{display:inline-flex;background:var(--navy2);border-radius:999px;padding:4px;margin-top:22px}
+.toggle button{border:0;background:none;color:var(--cream);font:700 .95rem var(--body);padding:10px 18px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--sun);color:var(--ink)}
+.line{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:2px dashed #2b4257;font-size:1.1rem}
+.line:last-of-type{border-bottom:0}
+.line b{font-family:var(--display);font-size:1.6rem;color:var(--sun);font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:#9fb1c0;margin-top:14px}
+
+.steps{background:var(--navy2)}
+.stair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:36px;align-items:end}
+.stair .step{background:var(--cream);color:var(--ink);padding:24px}
+.stair .step:nth-child(2){padding-bottom:54px}.stair .step:nth-child(3){padding-bottom:84px}
+.step .n{font-family:var(--display);font-weight:800;font-size:3rem;color:var(--copper);line-height:1}
+.step h3{font-size:1.3rem;margin:8px 0}
+
+.towns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.towns button{font:700 1rem var(--body);padding:11px 18px;border-radius:999px;border:3px solid var(--cream);background:none;color:var(--cream);cursor:pointer}
+.towns button[aria-pressed="true"]{background:var(--water);border-color:var(--water);color:var(--ink)}
+.eta{margin-top:26px;background:var(--water);color:var(--ink);padding:22px 26px;display:inline-block;font-size:1.15rem}
+.eta b{font-family:var(--display);font-size:2.2rem;display:block;line-height:1.1}
+
+.reviews{background:var(--cream);color:var(--ink)}
+.reviews .eyebrow{color:var(--copper)}
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6px 16px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 min(86%,400px);scroll-snap-align:start;margin:0;background:#fff;padding:26px}
+.car figure:nth-child(odd){transform:rotate(-1.2deg)} .car figure:nth-child(even){transform:rotate(1deg)}
+.car blockquote{margin:0;font-size:1.1rem}
+.car figcaption{margin-top:14px;font-weight:700}
+.nav{display:flex;gap:10px;margin-top:8px}
+.nav button{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font-size:1.2rem;font-weight:700;cursor:pointer;color:var(--ink)}
+
+footer{padding-block:80px 40px;text-align:left}
+footer .big{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,15vw,12rem);line-height:.9;letter-spacing:-.04em;
+  background:linear-gradient(to top,var(--water) calc(var(--f)*100%),var(--navy2) calc(var(--f)*100%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px var(--water)}
+footer .cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:50px}
+footer .cta h2{font-size:clamp(1.8rem,4.5vw,3rem)}
+footer small{display:block;margin-top:28px;color:#9fb1c0}
+
+@media (max-width:640px){
+  :root{--rail:18px}
+  .pipe .tube{width:10px;border-inline-width:2px}
+  .pipe .valve{display:none}
+  .pipe .drop{width:10px;height:10px;margin:-5px 0 0 -5px}
+  section{padding-block:54px}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.status i{animation:none}html{scroll-behavior:auto}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="pipe" aria-hidden="true">
+  <div class="tube"><div class="water"></div><div class="drop"></div></div>
+  <svg class="valve" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ffd23f" stroke-width="5"/><path d="M22 4v36M4 22h36M9 9l26 26M35 9L9 35" stroke="#ffd23f" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="#c9733a"/></svg>
+</div>
+
+<div class="ribbon">Sample site by Eagle Web Creation. Tallgrass Plumbing Co. is a made-up business.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Tallgrass<span> Plumbing Co.</span></div>
+    <a class="btn" href="#call">Call (555) 010-0199</a>
+  </header>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="status"><i></i> Open now. Crew on call tonight.</div>
+    <h1>Leak at 2&nbsp;a.m.? <em>We pick up.</em></h1>
+    <p class="lede">Family plumbers for burst pipes, slow drains, water heaters and everything behind the wall. A real person answers, tells you the price, and shows up when we say.</p>
+    <div class="row">
+      <a class="btn" href="#call">Get a plumber out</a>
+      <a class="btn alt" href="#prices">See prices first</a>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="eyebrow">What we fix</div>
+    <h2>If water runs through it, we work on it.</h2>
+    <div class="grid">
+      <div class="card block"><h3>Emergency leaks</h3><p>Burst lines, flooded basements, frozen pipes. We shut it off first and sort the rest after.</p></div>
+      <div class="card block"><h3>Drains and sewer</h3><p>Slow sinks to full main-line backups, with a camera so you can see the clog yourself.</p></div>
+      <div class="card block"><h3>Water heaters</h3><p>Repair, replace or go tankless. Most swaps are done the same day.</p></div>
+      <div class="card block"><h3>Fixtures</h3><p>Faucets, toilets, disposals and showers put in right so they stay quiet.</p></div>
+      <div class="card block"><h3>Repipes</h3><p>Old galvanized or polybutylene swapped for copper or PEX, one section or the whole house.</p></div>
+      <div class="card block"><h3>New builds</h3><p>Rough-in through final for homes, shops and additions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <div class="eyebrow">Price board</div>
+    <h2>You hear the number before we start.</h2>
+    <div class="toggle" role="group" aria-label="Pricing time">
+      <button type="button" id="p-day" aria-pressed="true">Weekdays</button>
+      <button type="button" id="p-night" aria-pressed="false">Nights and weekends</button>
+    </div>
+    <div class="board block">
+      <div class="line"><span>Service call and diagnosis</span><b data-d="89" data-n="149">$89</b></div>
+      <div class="line"><span>Drain clearing</span><b data-d="149" data-n="229">$149</b></div>
+      <div class="line"><span>Toilet rebuild</span><b data-d="185" data-n="265">$185</b></div>
+      <div class="line"><span>Water heater swap, 50 gal</span><b data-d="1650" data-n="1890">$1,650</b></div>
+      <p class="note">Sample prices for this demo only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="eyebrow">How it goes</div>
+    <h2>Three steps, no runaround.</h2>
+    <div class="stair">
+      <div class="step block"><div class="n">1</div><h3>Call or text</h3><p>Tell us what's happening. We'll walk you to the shutoff if you need it.</p></div>
+      <div class="step block"><div class="n">2</div><h3>Get the price</h3><p>We look, explain it in plain words and give you one number.</p></div>
+      <div class="step block"><div class="n">3</div><h3>We fix it</h3><p>Work done, area cleaned, and a one-year guarantee on the repair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="area">
+  <div class="wrap">
+    <div class="eyebrow">Service area</div>
+    <h2>Tap your town to see how fast we get there.</h2>
+    <div class="towns" role="group" aria-label="Towns">
+      <button type="button" data-t="15" aria-pressed="true">Mill Creek</button>
+      <button type="button" data-t="25" aria-pressed="false">Riverbend</button>
+      <button type="button" data-t="35" aria-pressed="false">Cedar Flats</button>
+      <button type="button" data-t="45" aria-pressed="false">Prairie View</button>
+      <button type="button" data-t="60" aria-pressed="false">North Fork</button>
+    </div>
+    <div class="eta block" aria-live="polite"><span id="eta-town">Mill Creek</span><b id="eta-min">About 15 minutes</b>typical arrival (sample)</div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Neighbors say</div>
+    <h2>Sample reviews</h2>
+    <div class="car" id="car" tabindex="0" aria-label="Reviews">
+      <figure class="block"><blockquote>"Called at midnight with water coming through the ceiling. They were here in twenty minutes."</blockquote><figcaption>Sample customer, Mill Creek</figcaption></figure>
+      <figure class="block"><blockquote>"Told me the price up front and that's exactly what I paid."</blockquote><figcaption>Sample customer, Riverbend</figcaption></figure>
+      <figure class="block"><blockquote>"New water heater in before lunch. Cleaned up better than I would have."</blockquote><figcaption>Sample customer, Cedar Flats</figcaption></figure>
+      <figure class="block"><blockquote>"They showed me the camera footage of the clog. No guessing."</blockquote><figcaption>Sample customer, North Fork</figcaption></figure>
+    </div>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous review">&larr;</button><button type="button" id="next" aria-label="Next review">&rarr;</button></div>
+  </div>
+</section>
+
+<footer id="call">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Water where it shouldn't be?</h2>
+      <span class="btn">Call (555) 010-0199</span>
+    </div>
+    <div class="big" id="big">Tallgrass Plumbing</div>
+    <small>Sample site. Fictional business, phone number and reviews. Website by Eagle Web Creation.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, big=document.getElementById('big'), tick=false;
+  function update(){
+    tick=false;
+    var max=root.scrollHeight-innerHeight;
+    root.style.setProperty('--p', max>0?Math.min(1,scrollY/max).toFixed(4):0);
+    var r=big.getBoundingClientRect();
+    var f=(innerHeight-r.top)/(r.height||1);
+    root.style.setProperty('--f', Math.max(0,Math.min(1,f)).toFixed(3));
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update); update();
+
+  var day=document.getElementById('p-day'), night=document.getElementById('p-night');
+  function price(mode){
+    day.setAttribute('aria-pressed',mode==='d'); night.setAttribute('aria-pressed',mode==='n');
+    document.querySelectorAll('.line b').forEach(function(b){b.textContent='$'+Number(b.dataset[mode]).toLocaleString('en-US')});
+  }
+  day.onclick=function(){price('d')}; night.onclick=function(){price('n')};
+
+  document.querySelectorAll('.towns button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.towns button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      document.getElementById('eta-town').textContent=b.textContent;
+      document.getElementById('eta-min').textContent='About '+b.dataset.t+' minutes';
+    };
+  });
+
+  var car=document.getElementById('car');
+  function move(d){car.scrollBy({left:d*(car.querySelector('figure').offsetWidth+20),behavior:'smooth'})}
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('next').onclick=function(){move(1)};
+  car.addEventListener('keydown',function(e){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+})();
+</script>
+</body>
+</html>

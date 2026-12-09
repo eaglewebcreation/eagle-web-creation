@@ -3,190 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Tallgrass Plumbing Co. (sample site, photo style)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: classic corporate. Wide photo hero, steady white bands, photos carry every section. */
+/* Layout: photos do the talking. Floating pill nav, oversized type, big rounded images, a bento gallery, lots of air. */
 :root{
-  --paper:#ffffff; --mist:#f2f5f8; --ink:#14213d; --slate:#566176; --line:#d9dfe7; --brick:#b3261e; --photo1:#93a4b5; --photo2:#5f7186;
-  --head:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --body:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f4f6f8; --card:#ffffff; --ink:#0d1117; --soft:#5c6672; --line:#e3e7ec; --accent:#1b5cff; --accent-ink:#ffffff; --dark:#0d1117;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:28px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 p{margin:0}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding-inline:max(20px,4vw)}
-.ribbon{background:var(--ink);color:#fff;font-size:.78rem;text-align:center;padding:6px 12px}
-.util{background:var(--mist);font-size:.84rem;color:var(--slate);border-bottom:1px solid var(--line)}
-.util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px;flex-wrap:wrap}
-.logo{font-family:var(--head);font-weight:700;font-size:1.4rem}
-.logo small{display:block;font:600 .66rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--brick)}
-nav{display:flex;gap:26px;font-weight:500;font-size:.95rem;flex-wrap:wrap}
-nav a:hover{color:var(--brick)}
-.btn{display:inline-block;background:var(--brick);color:#fff;font-weight:600;padding:13px 24px;border-radius:3px}
-.btn.ghost{background:none;border:1.5px solid #fff}
-.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,3.5vw)}
+.ribbon{background:var(--dark);color:#c8d0da;font-size:.78rem;text-align:center;padding:7px 14px}
 
-/* photo slots: where the client's real photos go */
-.ph{position:relative;overflow:hidden;background:
-  radial-gradient(120% 90% at 78% 12%,rgba(255,255,255,.55),transparent 55%),
-  linear-gradient(160deg,var(--photo1),var(--photo2));color:#fff}
-.ph::after{content:attr(data-photo);position:absolute;left:12px;bottom:10px;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:rgba(20,33,61,.72);padding:4px 9px;border-radius:2px}
-.ph.b{--photo1:#b7a58f;--photo2:#7c6a55}.ph.c{--photo1:#8fb0a6;--photo2:#4f7268}.ph.d{--photo1:#a9a9b8;--photo2:#666a80}
+/* floating nav */
+.navwrap{position:sticky;top:12px;z-index:30;padding-top:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(13,17,23,.06);border-radius:999px;padding:9px 9px 9px 24px;box-shadow:0 8px 30px rgba(13,17,23,.07)}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:1.1rem}
+.logo i{font-style:normal;color:var(--accent)}
+.links{display:flex;gap:28px;font-weight:600;font-size:.94rem;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;font-size:.95rem;padding:13px 22px;border-radius:999px;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:var(--accent)}
+.pill.blue{background:var(--accent)} .pill.blue:hover{background:var(--ink)}
+.pill.line{background:none;color:var(--ink);border:1.5px solid var(--ink)} .pill.line:hover{background:var(--ink);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.hero{min-height:520px;display:flex;align-items:center}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.86) 0%,rgba(20,33,61,.55) 48%,rgba(20,33,61,0) 80%)}
-.hero .wrap{position:relative;width:100%;padding-block:70px}
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.9rem);max-width:13em}
-.hero p{font-size:1.12rem;max-width:32em;margin-top:18px;color:#e6ebf2}
-.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+/* hero */
+.hero{padding-block:56px 30px}
+.hero .top{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(2.8rem,8vw,6.6rem)}
+.hero h1 span{color:var(--accent)}
+.hero .side{display:grid;gap:22px;padding-bottom:10px}
+.hero .side p{color:var(--soft);font-size:1.1rem}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .shot{position:relative;margin-top:40px;border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;background:#c9d2dc}
+.glass{position:absolute;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:20px;padding:16px 20px;box-shadow:0 10px 30px rgba(13,17,23,.15)}
+.glass b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.glass small{color:var(--soft);font-weight:600;font-size:.8rem}
+.glass.a{left:22px;bottom:22px}.glass.b{right:22px;top:22px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 5px rgba(25,195,125,.2)}
 
-.trust{border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;padding-block:28px}
-.trust b{display:block;font-family:var(--head);font-size:1.7rem;font-variant-numeric:tabular-nums}
-.trust span{color:var(--slate);font-size:.9rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:14px}
+.facts div{background:var(--card);border-radius:22px;padding:22px 24px}
+.facts b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.facts span{color:var(--soft);font-size:.9rem;font-weight:500}
 
-section{padding-block:78px}
-.kicker{font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brick)}
-h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:10px}
-.lead{color:var(--slate);max-width:38em;margin-top:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:40px}
-.cards article{border:1px solid var(--line);background:var(--paper)}
-.cards .ph{aspect-ratio:4/3}
-.cards .txt{padding:22px}
-.cards h3{font-size:1.25rem;margin-bottom:8px}
-.cards p{color:var(--slate);font-size:.95rem}
-.cards a{display:inline-block;margin-top:14px;font-weight:600;color:var(--brick)}
+section{padding-block:90px}
+.tag{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(27,92,255,.1);padding:7px 14px;border-radius:999px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(2.1rem,5vw,3.8rem);margin-top:16px;max-width:14em}
+.head p{color:var(--soft);max-width:26em}
 
-.about{background:var(--mist)}
-.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
-.split .ph{aspect-ratio:5/4}
-.split ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
-.split li{padding-left:28px;position:relative}
-.split li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2.5px solid var(--brick);border-bottom:2.5px solid var(--brick);transform:rotate(-45deg)}
+/* service cards: full-photo with text over */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc a{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#b9c4d0;color:#fff}
+.svc img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.svc a:hover img{transform:scale(1.06)}
+.svc a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,.88) 0%,rgba(13,17,23,.15) 55%,rgba(13,17,23,0) 100%)}
+.svc .t{position:absolute;left:26px;right:26px;bottom:24px;z-index:1}
+.svc h3{font-size:1.7rem;margin-bottom:8px}
+.svc p{font-size:.95rem;color:#d5dbe3}
+.svc .go{position:absolute;top:20px;right:20px;z-index:1;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.2rem;font-weight:700;transition:transform .25s,background .25s,color .25s}
+.svc a:hover .go{transform:rotate(-45deg);background:var(--accent);color:#fff}
 
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
-.gallery .ph{aspect-ratio:1}
-.gallery .ph:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.about .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#b9c4d0}
+.about h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:16px 0 18px}
+.about p{color:var(--soft);font-size:1.08rem}
+.list{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:0}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-weight:600}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list span{color:var(--soft);font-weight:500;text-align:right}
 
-.reviews{background:var(--ink);color:#fff}
-.reviews .kicker{color:#f0a39d}
-.car{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;scrollbar-width:none}
+/* bento gallery */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.bento figure{margin:0;border-radius:22px;overflow:hidden;position:relative;background:#b9c4d0}
+.bento img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.bento .w2{grid-column:span 2}.bento .h2{grid-row:span 2}
+
+/* reviews */
+.rev{background:var(--card);border-radius:var(--r);padding:clamp(28px,5vw,60px)}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
 .car::-webkit-scrollbar{display:none}
-.car figure{flex:0 0 min(88%,440px);scroll-snap-align:start;margin:0;border:1px solid rgba(255,255,255,.22);padding:28px}
-.car blockquote{margin:0;font-family:var(--head);font-size:1.2rem;line-height:1.45}
-.car figcaption{margin-top:16px;font-size:.88rem;color:#b9c3d3}
-.navb{display:flex;gap:10px;margin-top:22px}
-.navb button{width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:1.1rem;cursor:pointer;border-radius:3px}
+.car figure{flex:0 0 min(88%,460px);scroll-snap-align:start;margin:0;background:var(--bg);border-radius:22px;padding:30px}
+.car blockquote{margin:0;font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.car figcaption{margin-top:20px;color:var(--soft);font-size:.9rem;font-weight:600}
+.arrows{display:flex;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:1.15rem;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
 
-.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);color:var(--slate);font-size:.86rem}
-footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* cta */
+.cta{position:relative;border-radius:var(--r);overflow:hidden;background:var(--dark);color:#fff;padding:clamp(40px,8vw,100px) clamp(24px,6vw,80px)}
+.cta img{position:absolute;inset:0;opacity:.35}
+.cta>div{position:relative;display:grid;gap:26px;max-width:760px}
+.cta h2{font-size:clamp(2.3rem,6.5vw,5rem)}
+.cta p{color:#c8d0da;font-size:1.1rem}
+footer{padding-block:36px 44px;color:var(--soft);font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media (max-width:700px){
-  nav{display:none}
-  .hero{min-height:440px}
-  .hero::before{background:rgba(20,33,61,.72)}
-  section{padding-block:56px}
-  .gallery{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){
+  .links{display:none}
+  .hero .top{grid-template-columns:1fr;gap:22px}
+  .hero .shot{aspect-ratio:4/3}
+  .svc{grid-template-columns:1fr}.svc a{aspect-ratio:4/3}
+  .about{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  section{padding-block:60px}
+  .glass.b{display:none}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.svc img,.bento img,.pill{transition:none}}
 </style>
 </head>
 <body>
-<div class="ribbon">Sample site by Eagle Web Creation. Tallgrass Plumbing Co. is a made-up business. Grey frames mark where your own photos go.</div>
-<div class="util"><div class="wrap"><span>Licensed, bonded and insured</span><span>Mon to Sat, 7am to 6pm. Emergency line 24/7.</span></div></div>
-<header>
-  <div class="wrap">
-    <div class="logo">Tallgrass Plumbing Co.<small>Residential and commercial</small></div>
-    <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#work">Our work</a><a href="#reviews">Reviews</a></nav>
-    <a class="btn" href="#contact">(555) 010-0199</a>
-  </div>
-</header>
+<div class="ribbon">Sample site by Eagle Web Creation. Tallgrass Plumbing Co. is a made-up business. Stock photos stand in for your own.</div>
 
-<div class="hero ph" data-photo="Photo: your crew and truck at a job">
-  <div class="wrap">
-    <h1>Dependable plumbing for homes and businesses.</h1>
-    <p>Repairs, installations and new construction handled by licensed plumbers who show up on time and stand behind the work.</p>
-    <div class="row"><a class="btn" href="#contact">Request service</a><a class="btn ghost" href="#services">Our services</a></div>
+<div class="navwrap"><div class="wrap">
+  <div class="nav">
+    <div class="logo">tallgrass<i>.</i>plumbing</div>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#work">Our work</a><a href="#reviews">Reviews</a></nav>
+    <a class="pill" href="#contact">(555) 010-0199</a>
   </div>
-</div>
-
-<div class="trust"><div class="wrap">
-  <div><b>20+ years</b><span>serving the valley (sample)</span></div>
-  <div><b>Licensed</b><span>master plumber on every job</span></div>
-  <div><b>1 year</b><span>guarantee on all repairs</span></div>
-  <div><b>24/7</b><span>emergency response</span></div>
 </div></div>
 
-<section id="services">
-  <div class="wrap">
-    <div class="kicker">Services</div>
-    <h2>Full-service plumbing, done to code.</h2>
-    <p class="lead">From a dripping faucet to a full commercial build-out, one team handles it start to finish.</p>
-    <div class="cards">
-      <article><div class="ph" data-photo="Photo: technician under a sink"></div><div class="txt"><h3>Residential repair</h3><p>Leaks, drains, toilets, fixtures and water heaters for homeowners.</p><a href="#contact">Schedule a repair</a></div></article>
-      <article><div class="ph b" data-photo="Photo: commercial mechanical room"></div><div class="txt"><h3>Commercial plumbing</h3><p>Tenant improvements, backflow testing and maintenance contracts.</p><a href="#contact">Talk to our team</a></div></article>
-      <article><div class="ph c" data-photo="Photo: new construction rough-in"></div><div class="txt"><h3>New construction</h3><p>Rough-in through final inspection for builders and owners.</p><a href="#contact">Request a bid</a></div></article>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <h1>Plumbing done <span>right</span>, the first time.</h1>
+    <div class="side">
+      <p>Licensed plumbers for homes and businesses. Clear prices, on-time arrivals and work we stand behind.</p>
+      <div class="row"><a class="pill blue" href="#contact">Request service</a><a class="pill line" href="#work">See our work</a></div>
     </div>
   </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap split">
-    <div class="ph d" data-photo="Photo: owner portrait or team photo"></div>
-    <div>
-      <div class="kicker">About us</div>
-      <h2>A local company you can put a face to.</h2>
-      <p class="lead">Tallgrass is family owned and operated. The people in these photos are the people who come to your door.</p>
-      <ul><li>Upfront written estimates</li><li>Background-checked, uniformed technicians</li><li>Clean job sites, every visit</li></ul>
-    </div>
+  <div class="shot">
+    <img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&w=1800&q=70" alt="Plumber working on a pipe inside a wall">
+    <div class="glass a"><b>20+ years</b><small>serving the valley (sample)</small></div>
+    <div class="glass b"><span class="dot"></span>Crew available today</div>
   </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="kicker">Our work</div>
-    <h2>Recent projects.</h2>
-    <div class="gallery">
-      <div class="ph" data-photo="Photo: finished bathroom"></div>
-      <div class="ph b" data-photo="Photo: water heater install"></div>
-      <div class="ph c" data-photo="Photo: repipe in progress"></div>
-      <div class="ph d" data-photo="Photo: service truck"></div>
-      <div class="ph" data-photo="Photo: kitchen fixtures"></div>
-    </div>
+  <div class="facts">
+    <div><b>Licensed</b><span>master plumber on every job</span></div>
+    <div><b>1 year</b><span>guarantee on all repairs</span></div>
+    <div><b>24/7</b><span>emergency line</span></div>
+    <div><b>Upfront</b><span>written price before we start</span></div>
   </div>
-</section>
+</div></header>
 
-<section class="reviews" id="reviews">
-  <div class="wrap">
-    <div class="kicker">Reviews</div>
-    <h2>Sample reviews</h2>
+<section id="services"><div class="wrap">
+  <div class="head">
+    <div><span class="tag">Services</span><h2>One team for every pipe in the building.</h2></div>
+    <p>From a dripping faucet to a full build-out, the same crew handles it start to finish.</p>
+  </div>
+  <div class="svc">
+    <a href="#contact"><img loading="lazy" src="https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?auto=format&fit=crop&w=1000&q=70" alt="Plumber working on a pipe under a cabinet"><span class="go" aria-hidden="true">&rarr;</span><div class="t"><h3>Home repair</h3><p>Leaks, drains, toilets and fixtures.</p></div></a>
+    <a href="#contact"><img loading="lazy" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1000&q=70" alt="Plumber fixing a water heater"><span class="go" aria-hidden="true">&rarr;</span><div class="t"><h3>Water heaters</h3><p>Repair, replacement and tankless installs.</p></div></a>
+    <a href="#contact"><img loading="lazy" src="https://images.unsplash.com/photo-1768321913920-d3ac011e0683?auto=format&fit=crop&w=1000&q=70" alt="New plumbing lines inside an open wall"><span class="go" aria-hidden="true">&rarr;</span><div class="t"><h3>New construction</h3><p>Rough-in through final inspection.</p></div></a>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap about">
+  <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1676210134050-6f12c6898395?auto=format&fit=crop&w=1100&q=70" alt="Plumber at work in a bathroom"></div>
+  <div>
+    <span class="tag">About us</span>
+    <h2>The people in the photos are the people at your door.</h2>
+    <p>Tallgrass is family owned and local. No call centers and no subcontractors you've never met.</p>
+    <ul class="list">
+      <li>Estimates<span>Written, before any work</span></li>
+      <li>Technicians<span>Background checked, in uniform</span></li>
+      <li>Job sites<span>Left cleaner than we found them</span></li>
+    </ul>
+    <a class="pill" href="#contact">Meet the team</a>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <div><span class="tag">Our work</span><h2>Recent projects.</h2></div>
+    <p>Your own job photos go here. A few good ones do more than a page of text.</p>
+  </div>
+  <div class="bento">
+    <figure class="w2 h2"><img loading="lazy" src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&fit=crop&w=1300&q=70" alt="Plumber repairing bathroom plumbing"><figcaption>Bathroom remodel</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=800&q=70" alt="Hand turning on a faucet"><figcaption>Fixture install</figcaption></figure>
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1761758674188-2b8e4c89c5e2?auto=format&fit=crop&w=800&q=70" alt="Valve with a pressure gauge"><figcaption>Pressure testing</figcaption></figure>
+    <figure class="w2"><img loading="lazy" src="https://images.unsplash.com/photo-1650551182991-b07558247564?auto=format&fit=crop&w=1300&q=70" alt="Pipes and valves in a mechanical room"><figcaption>Commercial mechanical room</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="rev">
+    <div class="head" style="margin-bottom:28px">
+      <div><span class="tag">Reviews</span><h2>Sample reviews</h2></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous review">&larr;</button><button type="button" id="next" aria-label="Next review">&rarr;</button></div>
+    </div>
     <div class="car" id="car" tabindex="0" aria-label="Reviews">
       <figure><blockquote>"Professional from the first phone call to the final invoice."</blockquote><figcaption>Sample customer, homeowner</figcaption></figure>
-      <figure><blockquote>"They have handled our building's plumbing for years without a single missed appointment."</blockquote><figcaption>Sample customer, property manager</figcaption></figure>
+      <figure><blockquote>"They've handled our building for years without one missed appointment."</blockquote><figcaption>Sample customer, property manager</figcaption></figure>
       <figure><blockquote>"The estimate was clear and the crew left the house spotless."</blockquote><figcaption>Sample customer, homeowner</figcaption></figure>
     </div>
-    <div class="navb"><button type="button" id="prev" aria-label="Previous review">&larr;</button><button type="button" id="next" aria-label="Next review">&rarr;</button></div>
   </div>
-</section>
+</div></section>
 
-<section class="band" id="contact">
-  <div class="wrap">
-    <div><h2 style="margin:0">Need a plumber?</h2><p class="lead">Call (555) 010-0199 or request service online.</p></div>
-    <span class="btn">Request service</span>
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=1600&q=60" alt="">
+    <div>
+      <h2>Need a plumber this week?</h2>
+      <p>Call (555) 010-0199 or send a request and we'll get you on the schedule.</p>
+      <div><span class="pill blue">Request service</span></div>
+    </div>
   </div>
-</section>
+</div></section>
 
-<footer><div class="wrap"><span>Sample site. Fictional business, phone number and reviews.</span><span>Website by Eagle Web Creation</span></div></footer>
+<footer><div class="wrap"><span>Sample site. Fictional business, phone number and reviews. Stock photos from Unsplash.</span><span>Website by Eagle Web Creation</span></div></footer>
 
 <script>
 (function(){
   var car=document.getElementById('car');
-  function move(d){car.scrollBy({left:d*(car.querySelector('figure').offsetWidth+24),behavior:'smooth'})}
+  function move(d){car.scrollBy({left:d*(car.querySelector('figure').offsetWidth+18),behavior:'smooth'})}
   document.getElementById('prev').onclick=function(){move(-1)};
   document.getElementById('next').onclick=function(){move(1)};
   car.addEventListener('keydown',function(e){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});

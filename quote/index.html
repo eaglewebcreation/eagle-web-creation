@@ -1,237 +1,275 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Get a Website Quote | Eagle Web Creation</title>
+  <meta name="description" content="Pick the website style you like, tell me about your business, and get a quote from Eagle Web Creation.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/images/logo-reverse-v2.png" as="image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=14">
+  <style>
+    /* Quote page only: the style picker and the full-example viewer. Everything else comes from styles.css. */
+    .q-styles { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .q-style { padding: 0; gap: 0; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+    .q-style.on { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+    .q-shot { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--mist); cursor: pointer; }
+    .q-shot iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .q-shot span { position: absolute; right: 12px; bottom: 12px; background: var(--black); color: var(--paper); font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; padding: 6px 12px; border-radius: var(--radius); }
+    .q-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .q-body ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .q-body .fit { color: var(--ink); font-weight: 600; }
+    .q-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+    .q-pick { position: relative; display: inline-flex; }
+    .q-pick input, .form .q-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+    .q-pick .btn { border-color: var(--blue); color: var(--blue); background: var(--paper); }
+    .q-pick input:checked + .btn { background: var(--blue); color: var(--paper); }
+    .q-pick input:checked + .btn::before { content: "\2713"; margin-right: 8px; }
+    .q-pick input:focus-visible + .btn { outline: 3px solid var(--blue-hover); outline-offset: 3px; }
+    .q-more { border-color: var(--line); color: var(--ink); background: var(--paper); cursor: pointer; }
+    .q-more:hover { border-color: var(--ink); }
+    .q-unsure { justify-self: start; }
+    .q-chosen { font-weight: 600; }
+    .q-chosen span { color: var(--blue); }
+    .form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .form legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+    .q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-chips .btn { border-color: var(--line); color: var(--ink); }
+    .q-viewer[hidden] { display: none; }
+    .q-viewer { position: fixed; inset: 0; z-index: 200; background: var(--black); display: flex; flex-direction: column; }
+    .q-viewer .q-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--paper);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+    .q-viewer .q-bar strong { font-family: var(--font-display); font-style: italic; text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem; }
+    .q-viewer .q-bar .btn { cursor: pointer; }
+    .q-viewer iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: var(--paper); }
+    @media (max-width: 560px) { .q-viewer .q-bar strong { display: none; } }
+  </style>
 </head>
 <body>
-<title>Eagle Web Quote Page</title>
-<meta name="claude:search" content="Preview of a website quote request page for Eagle Web Creation. Visitors pick between two example site styles for a made-up plumbing company, one bold and animated and one clean and photo-driven, open each full example, then fill in a short quote form. Dark page with a gold accent. Also called a lead capture or style picker.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
-/* Layout: black page in two steps. Two live site previews side by side, then one short form. */
-:root{
-  --bg:#0a0a0b; --panel:#15161a; --line:#2a2c33; --fg:#f4f2ec; --mute:#a3a6b0; --gold:#e6ab2e; --gold-ink:#191205; --ok:#58d08a;
-  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{background:var(--bg)}
-body{color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
-p{margin:0}
-.note{background:var(--gold);color:var(--gold-ink);font-size:.82rem;font-weight:600;text-align:center;padding-block:7px}
-header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
-.brand{font-family:var(--display);font-weight:700;font-size:1.15rem}
-.brand span{color:var(--gold)}
-.menu{display:flex;gap:22px;color:var(--mute);font-size:.92rem;flex-wrap:wrap}
-.menu b{color:var(--fg);font-weight:600}
+  <a class="skip-link" href="#main">Skip to content</a>
 
-.intro{padding-block:36px 10px}
-.intro h1{font-size:clamp(2.1rem,6vw,3.6rem);max-width:15em}
-.intro p{color:var(--mute);font-size:1.1rem;max-width:36em;margin-top:16px}
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Eagle Web Creation home">
+        <img src="/images/logo-reverse-v2.png" width="560" height="180" alt="Eagle Web Creation">
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--blue btn--sm header-cta" href="https://calendly.com/eaglewebcreation/30min" target="_blank" rel="noopener">Schedule a free call<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </header>
 
-.stephead{display:flex;align-items:baseline;gap:14px;margin:54px 0 22px}
-.stephead .n{font-family:var(--display);font-weight:700;color:var(--gold);font-size:1rem;border:1.5px solid var(--gold);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.stephead h2{font-size:clamp(1.4rem,3.4vw,2rem)}
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <div class="wrap">
+        <div><span class="bar"><span>Get a quote</span></span></div>
+        <h1>Get a quote for your website</h1>
+        <p class="lede">Pick the look you like, tell me a little about your business, and I&rsquo;ll get back to you with a price within one business day.</p>
+      </div>
+    </section>
 
-.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.style{background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
-.style.on{border-color:var(--gold)}
-.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;display:block;width:100%}
-.shot iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
-.shot span{position:absolute;right:10px;bottom:10px;background:rgba(10,10,11,.85);color:var(--fg);font:600 .8rem var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
-.style .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.style h3{font-size:1.35rem}
-.style ul{margin:0;padding-left:18px;color:var(--mute);font-size:.95rem;display:grid;gap:4px}
-.style .best{font-size:.9rem}
-.style .best b{color:var(--gold);font-weight:600}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.btn{font:600 .95rem var(--body);padding:11px 18px;border-radius:6px;border:1.5px solid var(--line);background:none;color:var(--fg);cursor:pointer}
-.btn:hover{border-color:var(--mute)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
-.btn.gold:hover{filter:brightness(1.08)}
-.pick{position:relative}
-.pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.pick span{display:inline-block;font:600 .95rem var(--body);padding:11px 18px;border-radius:6px;border:1.5px solid var(--gold);color:var(--gold)}
-.pick input:checked+span{background:var(--gold);color:var(--gold-ink)}
-.pick input:checked+span::before{content:"\2713  "}
-.pick input:focus-visible+span,.btn:focus-visible,.shot:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.unsure{margin-top:18px;display:inline-flex}
+    <form id="contact-form" novalidate>
+      <input type="hidden" name="_subject" value="New quote request from eaglewebcreation.com">
+      <input type="hidden" name="_template" value="table">
 
-form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.f{display:flex;flex-direction:column;gap:6px;min-width:0}
-.f.wide{grid-column:1/-1}
-label,legend{font-weight:600;font-size:.9rem}
-.opt{color:var(--mute);font-weight:400}
-input[type=text],input[type=tel],input[type=email],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;width:100%}
-textarea{min-height:90px;resize:vertical}
-fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.chips .pick span{border-color:var(--line);color:var(--fg);font-weight:500}
-.chips .pick input:checked+span{border-color:var(--gold)}
-.chosen{grid-column:1/-1;font-size:.95rem;color:var(--mute)}
-.chosen b{color:var(--fg)}
-.err{grid-column:1/-1;color:#ff9b8f;font-size:.92rem}
-.send{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.send small{color:var(--mute)}
-.done{background:var(--panel);border:1.5px solid var(--ok);border-radius:10px;padding:26px}
-.done h3{font-size:1.4rem;margin-bottom:10px}
-.done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0;font-size:.95rem}
-.done dt{color:var(--mute)} .done dd{margin:0;overflow-wrap:anywhere}
-.done p{color:var(--mute);font-size:.9rem}
-footer.site{color:var(--mute);font-size:.85rem;padding-block:50px 30px}
+      <section class="section" aria-labelledby="style-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="style-title">Which style fits your business?</h2>
+            <p>Both examples are for the same made-up plumbing company, so you can compare the look and nothing else. Open either one to see the full site.</p>
+          </div>
+          <div class="q-styles">
+            <article class="card q-style" id="card-animated">
+              <button type="button" class="q-shot" data-open="animated" aria-label="Open the Bold and Animated example"><iframe src="animated/" title="Bold and Animated example preview" loading="lazy" tabindex="-1"></iframe><span>Open full example</span></button>
+              <div class="q-body">
+                <h3>Bold and Animated</h3>
+                <ul>
+                  <li>Custom graphics that move as you scroll</li>
+                  <li>Big color, big headlines, lots of personality</li>
+                  <li>Works great without any photos of your own</li>
+                </ul>
+                <p class="fit">Good fit if you want to stand out and be remembered.</p>
+                <div class="q-acts">
+                  <label class="q-pick"><input type="radio" name="style" id="style-animated" value="Bold and Animated" required><span class="btn btn--sm">Choose this style</span></label>
+                  <button type="button" class="btn btn--sm q-more" data-open="animated">See the full example</button>
+                </div>
+              </div>
+            </article>
+            <article class="card q-style" id="card-photo">
+              <button type="button" class="q-shot" data-open="photo" aria-label="Open the Clean and Photo-Driven example"><iframe src="photo/" title="Clean and Photo-Driven example preview" loading="lazy" tabindex="-1"></iframe><span>Open full example</span></button>
+              <div class="q-body">
+                <h3>Clean and Photo-Driven</h3>
+                <ul>
+                  <li>Your real photos front and center</li>
+                  <li>Modern, open layout with plenty of breathing room</li>
+                  <li>Best when you have good pictures of your work and crew</li>
+                </ul>
+                <p class="fit">Good fit if you want to look polished and established.</p>
+                <div class="q-acts">
+                  <label class="q-pick"><input type="radio" name="style" id="style-photo" value="Clean and Photo-Driven"><span class="btn btn--sm">Choose this style</span></label>
+                  <button type="button" class="btn btn--sm q-more" data-open="photo">See the full example</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <label class="q-pick q-unsure"><input type="radio" name="style" id="style-unsure" value="Not sure yet"><span class="btn btn--sm">Not sure yet, help me pick</span></label>
+        </div>
+      </section>
 
-/* full example viewer */
-.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
-.viewer .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
-.viewer .bar strong{font-family:var(--display)}
-.viewer iframe{flex:1;border:0;width:100%;background:#fff;min-height:0}
-.viewer .bar div{display:flex;gap:10px}
-@media (max-width:560px){.menu{display:none} form{padding:18px} .viewer .bar strong{display:none}}
-</style>
+      <section class="section section--rule" aria-labelledby="form-title">
+        <div class="wrap">
+          <div class="split contact-page">
+            <div>
+              <h2 id="form-title" class="contact-h">Tell me about your business</h2>
+              <div class="form">
+                <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="q-chosen">Style: <span id="chosen">none picked yet</span></p>
+                <label>Name <span class="req">(required)</span><input name="name" id="q-name" autocomplete="name" required></label>
+                <label>Business name <span class="req">(required)</span><input name="business" id="q-business" autocomplete="organization" required></label>
+                <label>Phone <span class="req">(required)</span><input name="phone" id="q-phone" type="tel" autocomplete="tel" required></label>
+                <label>Email <span class="opt">(optional)</span><input name="email" id="q-email" type="email" autocomplete="email"></label>
+                <label>What kind of business? <span class="opt">(optional)</span><input name="business_type" id="q-type" placeholder="Plumbing, landscaping..."></label>
+                <label>Current website <span class="opt">(optional)</span><input name="website" id="q-website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
+                <fieldset>
+                  <legend>Do you have photos of your work?</legend>
+                  <div class="q-chips">
+                    <label class="q-pick"><input type="radio" name="photos" id="ph-yes" value="Plenty"><span class="btn btn--sm">Plenty</span></label>
+                    <label class="q-pick"><input type="radio" name="photos" id="ph-some" value="A few"><span class="btn btn--sm">A few</span></label>
+                    <label class="q-pick"><input type="radio" name="photos" id="ph-no" value="Not really"><span class="btn btn--sm">Not really</span></label>
+                  </div>
+                </fieldset>
+                <label>Anything else I should know? <span class="opt">(optional)</span><textarea name="message" id="q-message" rows="4"></textarea></label>
+                <button class="btn btn--blue" type="submit">Request my quote</button>
+                <p class="reply-note">No obligation. I&rsquo;ll get back to you within one business day.</p>
+                <p class="form-note" id="contact-note" role="status" hidden></p>
+              </div>
+            </div>
+            <aside class="contact-card" aria-labelledby="talk-title">
+              <h2 id="talk-title" class="contact-h">Rather talk it through?</h2>
+              <p>Pick a time that works for you and we&rsquo;ll talk about your website.</p>
+              <a class="btn btn--blue" href="https://calendly.com/eaglewebcreation/30min" target="_blank" rel="noopener">Schedule a free call<span class="sr-only"> (opens in a new tab)</span></a>
+              <ul class="contact-list">
+                <li><span>Call or text</span><a href="tel:+13072548972">307-254-8972</a></li>
+                <li><span>Email</span><a href="mailto:talon@eaglewebcreation.com">talon@eaglewebcreation.com</a></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
 
-<div class="note"><div class="wrap">Preview only. Nothing here is on your live site, and the form does not send anywhere yet.</div></div>
-
-<header class="site"><div class="wrap">
-  <div class="brand">Eagle Web <span>Creation</span></div>
-  <div class="menu"><span>Home</span><span>Work</span><span>Pricing</span><span>About</span><span>Contact</span><b>Get a quote</b></div>
-</div></header>
-
-<main class="wrap">
-  <section class="intro">
-    <h1>Get a quote for your website.</h1>
-    <p>Pick the look you like, tell me a little about your business, and I'll get back to you with a price. Takes about a minute.</p>
-  </section>
-
-  <div class="stephead"><span class="n">1</span><h2>Which style feels more like your business?</h2></div>
-  <div class="styles">
-    <article class="style" id="card-animated">
-      <button type="button" class="shot" data-open="animated" aria-label="Open the Bold and Animated example"><iframe src="animated/" title="Bold and Animated example preview" loading="lazy" tabindex="-1"></iframe><span>Open full example</span></button>
-      <div class="txt">
-        <h3>Bold and Animated</h3>
-        <ul><li>Custom graphics that move as you scroll</li><li>Big color, big headlines, lots of personality</li><li>Works great without any photos of your own</li></ul>
-        <p class="best"><b>Good fit if</b> you want to stand out and be remembered.</p>
-        <div class="acts">
-          <label class="pick"><input type="radio" name="style" id="style-animated" value="Bold and Animated"><span>Choose this style</span></label>
-          <button type="button" class="btn" data-open="animated">See the full example</button>
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="/images/logo-reverse-v2.png" width="560" height="180" alt="Eagle Web Creation" loading="lazy">
+          <p class="tagline">Website creation, management and consultation. Based in northern Wyoming.</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li class="contact-line"><a href="mailto:talon@eaglewebcreation.com">talon@eaglewebcreation.com</a></li>
+            <li class="contact-line"><a href="tel:+13072548972">307-254-8972</a></li>
+            <li class="contact-line"><a class="social-link" href="https://www.facebook.com/share/1CwFkk1u5P/" target="_blank" rel="noopener" aria-label="Eagle Web Creation on Facebook"><svg class="social-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Schedule a call</h2>
+          <p class="tagline">Pick a time that works for you and we'll talk about your website.</p>
+          <a class="btn btn--blue footer-btn" href="https://calendly.com/eaglewebcreation/30min" target="_blank" rel="noopener">Schedule a free call</a>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/work">Recent work</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/areas">Areas we serve</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
         </div>
       </div>
-    </article>
-    <article class="style" id="card-photo">
-      <button type="button" class="shot" data-open="photo" aria-label="Open the Clean and Photo-Driven example"><iframe src="photo/" title="Clean and Photo-Driven example preview" loading="lazy" tabindex="-1"></iframe><span>Open full example</span></button>
-      <div class="txt">
-        <h3>Clean and Photo-Driven</h3>
-        <ul><li>Your real photos front and center</li><li>Classic, professional layout</li><li>Best when you have good pictures of your work and crew</li></ul>
-        <p class="best"><b>Good fit if</b> you want to look established and trustworthy.</p>
-        <div class="acts">
-          <label class="pick"><input type="radio" name="style" id="style-photo" value="Clean and Photo-Driven"><span>Choose this style</span></label>
-          <button type="button" class="btn" data-open="photo">See the full example</button>
-        </div>
-      </div>
-    </article>
+      <p class="legal"><span class="nap">Eagle Web Creation &middot; <a href="tel:+13072548972">307-254-8972</a> &middot; Building websites since 2026</span>&copy; 2026 Eagle Web Creation. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="q-viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Full example">
+    <div class="q-bar">
+      <button type="button" class="btn btn--ghost btn--sm" id="v-back">&larr; Back</button>
+      <strong id="v-title"></strong>
+      <button type="button" class="btn btn--blue btn--sm" id="v-pick">Choose this style</button>
+    </div>
+    <iframe id="v-frame" title="Full example site"></iframe>
   </div>
-  <label class="pick unsure"><input type="radio" name="style" id="style-unsure" value="Not sure yet"><span>Not sure yet, help me pick</span></label>
 
-  <div class="stephead"><span class="n">2</span><h2>Tell me about your business.</h2></div>
-  <form id="quote" novalidate>
-    <p class="chosen" id="chosen">Style: <b>none picked yet</b></p>
-    <div class="f"><label for="q-name">Your name</label><input type="text" id="q-name" autocomplete="name" required></div>
-    <div class="f"><label for="q-biz">Business name</label><input type="text" id="q-biz" autocomplete="organization" required></div>
-    <div class="f"><label for="q-phone">Phone</label><input type="tel" id="q-phone" autocomplete="tel" required></div>
-    <div class="f"><label for="q-email">Email <span class="opt">(optional)</span></label><input type="email" id="q-email" autocomplete="email"></div>
-    <div class="f"><label for="q-type">What kind of business?</label><input type="text" id="q-type" placeholder="Plumbing, landscaping..."></div>
-    <div class="f"><label for="q-site">Do you have a website now?</label>
-      <select id="q-site"><option>No, this would be my first</option><option>Yes, and I want a new one</option><option>Yes, I just want it fixed up</option></select></div>
-    <fieldset><legend>Do you have photos of your work?</legend>
-      <div class="chips">
-        <label class="pick"><input type="radio" name="photos" id="ph-yes" value="Plenty"><span>Plenty</span></label>
-        <label class="pick"><input type="radio" name="photos" id="ph-some" value="A few"><span>A few</span></label>
-        <label class="pick"><input type="radio" name="photos" id="ph-no" value="Not really"><span>Not really</span></label>
-      </div>
-    </fieldset>
-    <div class="f wide"><label for="q-notes">Anything else I should know? <span class="opt">(optional)</span></label><textarea id="q-notes"></textarea></div>
-    <p class="err" id="err" hidden></p>
-    <div class="send"><button type="submit" class="btn gold">Request my quote</button><small>No obligation. I'll call or text you back, usually within one business day.</small></div>
-  </form>
-  <div class="done" id="done" hidden tabindex="-1">
-    <h3>This is what you'd receive.</h3>
-    <dl id="summary"></dl>
-    <p>Preview only: nothing was sent. On the live site this would land in your inbox or your CRM.</p>
-    <button type="button" class="btn" id="again" style="margin-top:16px">Back to the form</button>
-  </div>
-</main>
+  <script>
+  (function () {
+    var demos = {
+      animated: { file: "animated/", name: "Bold and Animated", radio: "style-animated" },
+      photo: { file: "photo/", name: "Clean and Photo-Driven", radio: "style-photo" }
+    };
+    var $ = function (id) { return document.getElementById(id); };
 
-<footer class="site"><div class="wrap">Eagle Web Creation quote page, preview draft. Tallgrass Plumbing Co. in both examples is a made-up business.</div></footer>
+    // Scale the desktop-width previews down to fit their cards
+    function fit() {
+      document.querySelectorAll(".q-shot").forEach(function (s) {
+        s.querySelector("iframe").style.transform = "scale(" + (s.clientWidth / 1280) + ")";
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".q-styles"));
+    addEventListener("resize", fit); fit();
 
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Full example">
-  <div class="bar">
-    <button type="button" class="btn" id="v-back">&larr; Back</button>
-    <strong id="v-title"></strong>
-    <div><button type="button" class="btn gold" id="v-pick">Choose this style</button></div>
-  </div>
-  <iframe id="v-frame" title="Full example site"></iframe>
-</div>
+    function sync() {
+      var r = document.querySelector("input[name=style]:checked");
+      $("card-animated").classList.toggle("on", $("style-animated").checked);
+      $("card-photo").classList.toggle("on", $("style-photo").checked);
+      $("chosen").textContent = r ? r.value : "none picked yet";
+    }
+    document.querySelectorAll("input[name=style]").forEach(function (r) { r.addEventListener("change", sync); });
+    $("contact-form").addEventListener("reset", function () { setTimeout(sync, 0); });
 
-<script>
-(function(){
-  var demos={animated:{file:'animated/',name:'Bold and Animated',radio:'style-animated'},
-             photo:{file:'photo/',name:'Clean and Photo-Driven',radio:'style-photo'}};
-  var $=function(id){return document.getElementById(id)};
-
-  // scale the desktop-width previews to fit their cards
-  function fit(){document.querySelectorAll('.shot').forEach(function(s){s.querySelector('iframe').style.transform='scale('+(s.clientWidth/1280)+')'})}
-  if(window.ResizeObserver){new ResizeObserver(fit).observe(document.querySelector('.styles'))}
-  addEventListener('resize',fit); fit();
-
-  function syncStyle(){
-    var r=document.querySelector('input[name=style]:checked');
-    $('card-animated').classList.toggle('on',$('style-animated').checked);
-    $('card-photo').classList.toggle('on',$('style-photo').checked);
-    $('chosen').innerHTML='Style: <b>'+(r?r.value:'none picked yet')+'</b>';
-  }
-  document.querySelectorAll('input[name=style]').forEach(function(r){r.addEventListener('change',syncStyle)});
-
-  var current=null, viewer=$('viewer');
-  function open(key){
-    var d=demos[key]; if(!d) return;
-    current=key; $('v-title').textContent=d.name+' example';
-    if($('v-frame').getAttribute('src')!==d.file) $('v-frame').setAttribute('src',d.file);
-    viewer.hidden=false; document.body.style.overflow='hidden'; $('v-back').focus();
-  }
-  function close(){viewer.hidden=true; document.body.style.overflow=''; current=null; if(location.hash) history.replaceState(null,'',location.pathname+location.search)}
-  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.open})});
-  function route(){var k=location.hash.replace('#',''); if(demos[k]) open(k); else if(!viewer.hidden){viewer.hidden=true;document.body.style.overflow=''}}
-  addEventListener('hashchange',route); route();
-  $('v-back').addEventListener('click',close);
-  $('v-pick').addEventListener('click',function(){var k=current; if(k){$(demos[k].radio).checked=true; syncStyle()} close(); $('quote').scrollIntoView({behavior:'smooth',block:'start'})});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&!viewer.hidden) close()});
-
-  $('quote').addEventListener('submit',function(e){
-    e.preventDefault();
-    var style=document.querySelector('input[name=style]:checked'), photos=document.querySelector('input[name=photos]:checked');
-    var miss=[];
-    if(!style) miss.push('pick a style (or "Not sure yet")');
-    if(!$('q-name').value.trim()) miss.push('add your name');
-    if(!$('q-biz').value.trim()) miss.push('add your business name');
-    if(!$('q-phone').value.trim()) miss.push('add a phone number');
-    if(miss.length){$('err').textContent='Almost there. Please '+miss.join(', ')+'.'; $('err').hidden=false; return}
-    $('err').hidden=true;
-    var rows=[['Style',style.value],['Name',$('q-name').value],['Business',$('q-biz').value],['Phone',$('q-phone').value],['Email',$('q-email').value||'Not given'],
-      ['Type of business',$('q-type').value||'Not given'],['Current website',$('q-site').value],['Photos',photos?photos.value:'Not answered'],['Notes',$('q-notes').value||'None']];
-    var dl=$('summary'); dl.textContent='';
-    rows.forEach(function(r){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd)});
-    $('quote').hidden=true; $('done').hidden=false; $('done').focus();
-  });
-  $('again').addEventListener('click',function(){$('done').hidden=true; $('quote').hidden=false});
-})();
-</script>
-
+    var current = null, viewer = $("viewer");
+    function show(key) {
+      var d = demos[key];
+      current = key;
+      $("v-title").textContent = d.name + " example";
+      if ($("v-frame").getAttribute("src") !== d.file) $("v-frame").setAttribute("src", d.file);
+      viewer.hidden = false; document.body.style.overflow = "hidden"; $("v-back").focus();
+    }
+    function hide() { viewer.hidden = true; document.body.style.overflow = ""; current = null; }
+    function close() { if (location.hash) history.replaceState(null, "", location.pathname + location.search); hide(); }
+    function route() { var k = location.hash.replace("#", ""); if (demos[k]) show(k); else if (!viewer.hidden) hide(); }
+    document.querySelectorAll("[data-open]").forEach(function (b) {
+      b.addEventListener("click", function () { location.hash = b.dataset.open; });
+    });
+    addEventListener("hashchange", route); route();
+    $("v-back").addEventListener("click", close);
+    $("v-pick").addEventListener("click", function () {
+      var k = current;
+      if (k) { $(demos[k].radio).checked = true; sync(); }
+      close();
+      $("form-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && !viewer.hidden) close(); });
+  })();
+  </script>
+  <script src="/contact.js?v=6" defer></script>
 </body>
 </html>

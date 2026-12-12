@@ -48,6 +48,8 @@
     .q-chosen span { color: var(--blue); }
     .form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
     .form legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+    .form select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; width: 100%; }
+    .form select:focus { outline: 3px solid var(--blue-hover); outline-offset: 1px; border-color: var(--blue); }
     .q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .q-chips .btn { border-color: var(--line); color: var(--ink); }
     .q-viewer[hidden] { display: none; }
@@ -153,9 +155,20 @@
                 <label>Name <span class="req">(required)</span><input name="name" id="q-name" autocomplete="name" required></label>
                 <label>Business name <span class="req">(required)</span><input name="business" id="q-business" autocomplete="organization" required></label>
                 <label>Phone <span class="req">(required)</span><input name="phone" id="q-phone" type="tel" autocomplete="tel" required></label>
-                <label>Email <span class="opt">(optional)</span><input name="email" id="q-email" type="email" autocomplete="email"></label>
+                <label>Email <span class="req">(required)</span><input name="email" id="q-email" type="email" autocomplete="email" required></label>
                 <label>What kind of business? <span class="opt">(optional)</span><input name="business_type" id="q-type" placeholder="Plumbing, landscaping..."></label>
                 <label>Current website <span class="opt">(optional)</span><input name="website" id="q-website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
+                <label>Website size <span class="opt">(optional)</span><select name="build" id="q-build">
+                  <option value="">Not sure yet</option>
+                  <option value="small">1-5 page site ($800)</option>
+                  <option value="large">6-10 page site ($1,500)</option>
+                </select></label>
+                <label>Monthly plan <span class="opt">(optional)</span><select name="plan" id="q-plan">
+                  <option value="">Not sure yet</option>
+                  <option value="starter">Starter ($75/mo)</option>
+                  <option value="growth">Growth ($150/mo)</option>
+                  <option value="seo">Local SEO ($275/mo)</option>
+                </select></label>
                 <fieldset>
                   <legend>Do you have photos of your work?</legend>
                   <div class="q-chips">
@@ -282,7 +295,7 @@
     addEventListener("keydown", function (e) { if (e.key === "Escape" && !viewer.hidden) close(); });
   })();
   </script>
-  <script src="/contact.js?v=6" defer></script>
+  <script src="/contact.js?v=7" defer></script>
   <!-- Phones only: call, text and quote buttons fixed to the bottom of the screen (hidden while typing in a form) -->
   <nav class="mobile-bar" aria-label="Call, text or get a quote">
     <a href="tel:+13072548972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Call</a>

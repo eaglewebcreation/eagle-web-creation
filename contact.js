@@ -11,13 +11,20 @@
    the normal thank-you.
    CRM: the same fields are also posted to the Eagle Web CRM (intake.php) so every lead
    shows up there as a New business. That copy is fire-and-forget with an 8s timeout:
-   FormSubmit stays the backup, and a CRM problem never changes what the visitor sees. */
+   FormSubmit stays the backup, and a CRM problem never changes what the visitor sees.
+   EMS: the lead is also posted to the Eagle Management System (ems.eaglewebcreation.com),
+   the same fire-and-forget way. It's a plain form post with no-cors, so it also works from
+   the test site. The optional SMS consent box (contact and quote forms only) goes ONLY to
+   the EMS, which saves text consent = yes with the date and source "Website form" on the
+   contact. Unchecked sends nothing about consent. The old CRM gets no consent field. */
 (function () {
   var ENDPOINT = "https://formsubmit.co/ajax/eaglewebcreation@gmail.com";
   var WAIT_MS = 12000;
   var BACKUP = "<a href=\"mailto:talon@eaglewebcreation.com\">talon@eaglewebcreation.com</a> or call <a href=\"tel:+13072548972\">307-254-8972</a>";
   var CRM = "https://crm.eaglewebcreation.com/intake.php";
   var CRM_WAIT_MS = 8000;
+  // Eagle Web Creation's public website-form address in the EMS (Settings > Website form)
+  var EMS = "https://ems.eaglewebcreation.com/api/forms/qrgvbbkkhyzw8cmmozgdjigtdh2sydja";
   // "Ask about this" buttons on Pricing -> CRM build / plan
   var ABOUT_BUILD = { "1-5 page website": "small", "6-10 page website": "large" };
   var ABOUT_PLAN = { "Starter plan": "starter", "Growth plan": "growth", "Local SEO plan": "seo" };
@@ -58,6 +65,27 @@
         .then(function () { clearTimeout(t); }, function () { clearTimeout(t); });
     } catch (e) {}
   }
+  // Copy of the lead for the EMS, with the SMS consent box when it's ticked.
+  function sendToEms() {
+    try {
+      if (!window.fetch || !window.URLSearchParams) return;
+      var body = new URLSearchParams();
+      ["name", "business", "phone", "email", "website", "business_type", "style", "photos", "message"].forEach(function (k) {
+        var v = field(k); if (v) body.append(k, v);
+      });
+      var build = field("build") || ABOUT_BUILD[about] || "", plan = field("plan") || ABOUT_PLAN[about] || "";
+      if (about) body.append("about", about);
+      if (build) body.append("build", build);
+      if (plan) body.append("plan", plan);
+      body.append("source", form.querySelector("input[name=style]") ? "website-quote" : "website-contact");
+      var box = form.elements["sms_consent"];
+      if (box && box.checked) body.append("sms_consent", "yes");
+      var c = window.AbortController ? new AbortController() : null;
+      var t = setTimeout(function () { if (c) c.abort(); }, CRM_WAIT_MS);
+      fetch(EMS, { method: "POST", mode: "no-cors", credentials: "omit", body: body, signal: c ? c.signal : undefined })
+        .then(function () { clearTimeout(t); }, function () { clearTimeout(t); });
+    } catch (e) {}
+  }
   // Readable build / plan in the FormSubmit email instead of "small" / "starter"
   function label(name) {
     var el = form.elements[name];
@@ -81,7 +109,9 @@
     var data = new FormData(form);
     data.delete("_honey");
     ["build", "plan"].forEach(function (k) { if (data.has(k)) { var l = label(k); if (l) data.set(k, l); else data.delete(k); } });
+    if (data.has("sms_consent")) { data.delete("sms_consent"); data.set("Text messages", "Yes, agreed to texts (checkbox)"); }
     sendToCrm();
+    sendToEms();
     var ctrl = window.AbortController ? new AbortController() : null;
     var settled = false;
     sending = true;

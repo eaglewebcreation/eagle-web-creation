@@ -631,3 +631,19 @@ p { margin: 0; }
   .mobile-bar a { font-size: .86rem; gap: 5px; letter-spacing: .04em; }
   .mobile-bar svg { width: 16px; height: 16px; }
 }
+
+/* Footer links to the Privacy Policy and Terms */
+.legal .legal-links { display: block; margin-top: 6px; }
+.legal .legal-links a { color: inherit; }
+
+/* Optional SMS consent checkbox on the contact and quote forms (never required) */
+.form label.sms-consent, .contact-page .form label.sms-consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: var(--step--1); color: var(--muted); line-height: 1.5; }
+.form label.sms-consent input, .contact-page .form label.sms-consent input { width: 20px; height: 20px; flex: 0 0 auto; margin: 2px 0 0; padding: 0; accent-color: var(--blue); }
+.form label.sms-consent a { color: var(--blue); }
+
+/* Privacy Policy and Terms pages */
+.legal-page { max-width: 44rem; }
+.legal-page h2 { font-size: var(--step-1); margin-top: 12px; }
+.legal-page ul { display: grid; gap: 8px; padding-left: 1.2em; color: var(--muted); }
+.legal-page li strong, .legal-page p strong { color: var(--ink); }
+.legal-page .legal-date { font-size: var(--step--1); }

@@ -37,7 +37,7 @@
   <link rel="preload" href="https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/images/logo-reverse-v2.png" as="image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=17">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -261,6 +261,7 @@
             <label>Email <span class="req">(required)</span><input name="email" type="email" autocomplete="email" required></label>
             <label>Current website <span class="opt">(optional)</span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
             <label>What do you need? <span class="req">(required)</span><textarea name="message" rows="5" required></textarea></label>
+            <label class="sms-consent"><input type="checkbox" name="sms_consent" value="yes"><span>Yes, I agree to receive text messages from Eagle Web Creation about my inquiry, project updates, appointments, and billing. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
             <button class="btn btn--blue" type="submit">Send message</button>
             <p class="reply-note">I&rsquo;ll get back to you within one business day.</p>
             <p class="form-note" id="contact-note" role="status" hidden></p>
@@ -315,10 +316,10 @@
           </ul>
         </div>
       </div>
-      <p class="legal"><span class="nap">Eagle Web Creation &middot; <a href="tel:+13072548972">307-254-8972</a> &middot; Building websites since 2026</span>&copy; 2026 Eagle Web Creation. All rights reserved.</p>
+      <p class="legal"><span class="nap">Eagle Web Creation &middot; <a href="tel:+13072548972">307-254-8972</a> &middot; Building websites since 2026</span>&copy; 2026 Eagle Web Creation. All rights reserved.<span class="legal-links"><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms &amp; Conditions</a></span></p>
     </div>
   </footer>
-  <script src="/contact.js?v=7" defer></script>
+  <script src="/contact.js?v=8" defer></script>
   <!-- Phones only: call, text and quote buttons fixed to the bottom of the screen (hidden while typing in a form) -->
   <nav class="mobile-bar" aria-label="Call, text or get a quote">
     <a href="tel:+13072548972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Call</a>

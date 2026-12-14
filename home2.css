@@ -917,3 +917,7 @@ html.sd .seam-slash {
   .mobile-bar a { font-style: italic; }
   .meter { bottom: calc(76px + env(safe-area-inset-bottom)); } /* corner build meter sits above the bar */
 }
+
+/* Footer links to the Privacy Policy and Terms */
+.legal .legal-links { display: block; margin-top: 6px; }
+.legal .legal-links a { color: inherit; }

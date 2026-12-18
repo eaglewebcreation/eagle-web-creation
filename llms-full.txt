@@ -122,18 +122,6 @@ Ask me about any of these when we talk.
 
 A few of the websites I've built. Take a look, then picture yours.
 
-Enclosed trailer rentals · ID
-
-#### 208 Trailer Rentals & Moving
-
-A trailer rental site where customers check availability, reserve online and get a gate code to pick up at any hour, with details on each trailer and pages for movers and real estate.
-
-- Online booking
-- 24/7 gate-code pickup
-- Movers & real estate pages
-
-Visit 208trailerrentalsandmovingllc.com (opens in a new tab)
-
 Heated shop for rent · Lovell, WY
 
 #### Midway Ventures
@@ -157,6 +145,30 @@ One company, every step: a site for an excavation, concrete and shop-building cr
 - Free estimate requests
 
 Visit midwaymcd.com (opens in a new tab)
+
+Self storage · Lovell, WY
+
+#### Midway Storage
+
+A storage site for drive-up units on US-310, from a garage clean-out up to a 14×45 that fits a 40-foot fifth wheel. Every size is drawn as a floor plan to the same scale with its price and whether it’s open or on a waitlist, and renters rent and pay online.
+
+- Floor plans drawn to scale
+- Open or waitlist on every size
+- Rent & pay online
+
+Visit midwaystoragewy.com (opens in a new tab)
+
+In-ground trampoline kits · Orem, UT
+
+#### TrampKit
+
+An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
+
+- Online store
+- Wholesale dealer accounts
+- English & Spanish install guides
+
+Visit trampkit.com (opens in a new tab)
 
 See all my work
 
@@ -288,6 +300,30 @@ One company, every step: a site for an excavation, concrete and shop-building cr
 - Free estimate requests
 
 Visit midwaymcd.com (opens in a new tab)
+
+Self storage · Lovell, WY
+
+### Midway Storage
+
+A storage site for drive-up units on US-310, from a garage clean-out up to a 14×45 that fits a 40-foot fifth wheel. Every size is drawn as a floor plan to the same scale with its price and whether it’s open or on a waitlist, and renters rent and pay online.
+
+- Floor plans drawn to scale
+- Open or waitlist on every size
+- Rent & pay online
+
+Visit midwaystoragewy.com (opens in a new tab)
+
+In-ground trampoline kits · Orem, UT
+
+### TrampKit
+
+An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
+
+- Online store
+- Wholesale dealer accounts
+- English & Spanish install guides
+
+Visit trampkit.com (opens in a new tab)
 
 Case studies: KB Hardware & Lumber · Blaze Home Loans · 208 Trailer Rentals & Moving
 

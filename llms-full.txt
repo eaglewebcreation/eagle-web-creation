@@ -122,29 +122,17 @@ Ask me about any of these when we talk.
 
 A few of the websites I've built. Take a look, then picture yours.
 
-Heated shop for rent · Lovell, WY
+In-ground trampoline kits · Orem, UT
 
-#### Midway Ventures
+#### TrampKit
 
-A rental site for a heated 36×45 shop on US-310. The shop is drawn to scale right in the hero, every feature is spelled out, renters can rent it online, and each nearby town has its own page.
+An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
 
-- Scale drawing of the shop
-- Rent online
-- Pages for nearby towns
+- Online store
+- Wholesale dealer accounts
+- English & Spanish install guides
 
-Visit midwayventuresllc.com (opens in a new tab)
-
-Excavation, concrete & shop builds · Lovell, WY
-
-#### Midway Construction & Dirtwork
-
-One company, every step: a site for an excavation, concrete and shop-building crew in Lovell. Visitors drag a slider to build a shop job layer by layer, from dig and grade to the finished driveway, check off how many outfits their job would need, and call, text or send the details for a free estimate.
-
-- Drag-to-build job diagram
-- “How many outfits?” checklist
-- Free estimate requests
-
-Visit midwaymcd.com (opens in a new tab)
+Visit trampkit.com (opens in a new tab)
 
 Self storage · Lovell, WY
 
@@ -158,17 +146,29 @@ A storage site for drive-up units on US-310, from a garage clean-out up to a 14�
 
 Visit midwaystoragewy.com (opens in a new tab)
 
-In-ground trampoline kits · Orem, UT
+Excavation, concrete & shop builds · Lovell, WY
 
-#### TrampKit
+#### Midway Construction & Dirtwork
 
-An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
+One company, every step: a site for an excavation, concrete and shop-building crew in Lovell. Visitors drag a slider to build a shop job layer by layer, from dig and grade to the finished driveway, check off how many outfits their job would need, and call, text or send the details for a free estimate.
 
-- Online store
-- Wholesale dealer accounts
-- English & Spanish install guides
+- Drag-to-build job diagram
+- “How many outfits?” checklist
+- Free estimate requests
 
-Visit trampkit.com (opens in a new tab)
+Visit midwaymcd.com (opens in a new tab)
+
+Heated shop for rent · Lovell, WY
+
+#### Midway Ventures
+
+A rental site for a heated 36×45 shop on US-310. The shop is drawn to scale right in the hero, every feature is spelled out, renters can rent it online, and each nearby town has its own page.
+
+- Scale drawing of the shop
+- Rent online
+- Pages for nearby towns
+
+Visit midwayventuresllc.com (opens in a new tab)
 
 See all my work
 
@@ -237,31 +237,53 @@ Work
 
 Websites I've built for businesses. Click any of them to see the live site.
 
-Hardware store & lumber yard · Lovell, WY
+In-ground trampoline kits · Orem, UT
 
-### KB Hardware & Lumber
+### TrampKit
 
-A hometown hardware store's site with store hours that show if they're open right now, a quote request form for material lists, and a page for every department.
+An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
 
-- Live open/closed hours
-- Quote requests
-- Department pages
+- Online store
+- Wholesale dealer accounts
+- English & Spanish install guides
 
-Visit kbhardwarelumber.com (opens in a new tab)
+Visit trampkit.com (opens in a new tab)
 
-Mortgage broker · WY, ID, MT, CO, FL
+Self storage · Lovell, WY
 
-### Blaze Home Loans
+### Midway Storage
 
-A multistate mortgage broker's site with loan option pages, office locations, the team and resources for Realtors, and a clear way to talk to a loan officer.
+A storage site for drive-up units on US-310, from a garage clean-out up to a 14×45 that fits a 40-foot fifth wheel. Every size is drawn as a floor plan to the same scale with its price and whether it’s open or on a waitlist, and renters rent and pay online.
 
-- Loan option pages
-- Office locations
-- Realtor resources
+- Floor plans drawn to scale
+- Open or waitlist on every size
+- Rent & pay online
 
-“Love my new website! It’s important that my company is represented online as professionally as we operate. This new site does my business more justice than my old one.”
+Visit midwaystoragewy.com (opens in a new tab)
 
-Bo Grant, Blaze Home Loans · 5-star Google review Visit blazehomeloans.com (opens in a new tab)
+Excavation, concrete & shop builds · Lovell, WY
+
+### Midway Construction & Dirtwork
+
+One company, every step: a site for an excavation, concrete and shop-building crew in Lovell. Visitors drag a slider to build a shop job layer by layer, from dig and grade to the finished driveway, check off how many outfits their job would need, and call, text or send the details for a free estimate.
+
+- Drag-to-build job diagram
+- “How many outfits?” checklist
+- Free estimate requests
+
+Visit midwaymcd.com (opens in a new tab)
+
+Heated shop for rent · Lovell, WY
+
+### Midway Ventures
+
+A rental site for a heated 36×45 shop on US-310. The shop is drawn to scale right in the hero, every feature is spelled out, renters can rent it online, and each nearby town has its own page.
+
+- Scale drawing of the shop
+- Rent online
+- Pages for nearby towns
+
+Visit midwayventuresllc.com (opens in a new tab)
 
 Enclosed trailer rentals · ID
 
@@ -277,53 +299,31 @@ A trailer rental site where customers check availability, reserve online and get
 
 Francine Faria, 208 Trailer Rentals & Moving · 5-star Google review Visit 208trailerrentalsandmovingllc.com (opens in a new tab)
 
-Heated shop for rent · Lovell, WY
+Mortgage broker · WY, ID, MT, CO, FL
 
-### Midway Ventures
+### Blaze Home Loans
 
-A rental site for a heated 36×45 shop on US-310. The shop is drawn to scale right in the hero, every feature is spelled out, renters can rent it online, and each nearby town has its own page.
+A multistate mortgage broker's site with loan option pages, office locations, the team and resources for Realtors, and a clear way to talk to a loan officer.
 
-- Scale drawing of the shop
-- Rent online
-- Pages for nearby towns
+- Loan option pages
+- Office locations
+- Realtor resources
 
-Visit midwayventuresllc.com (opens in a new tab)
+“Love my new website! It’s important that my company is represented online as professionally as we operate. This new site does my business more justice than my old one.”
 
-Excavation, concrete & shop builds · Lovell, WY
+Bo Grant, Blaze Home Loans · 5-star Google review Visit blazehomeloans.com (opens in a new tab)
 
-### Midway Construction & Dirtwork
+Hardware store & lumber yard · Lovell, WY
 
-One company, every step: a site for an excavation, concrete and shop-building crew in Lovell. Visitors drag a slider to build a shop job layer by layer, from dig and grade to the finished driveway, check off how many outfits their job would need, and call, text or send the details for a free estimate.
+### KB Hardware & Lumber
 
-- Drag-to-build job diagram
-- “How many outfits?” checklist
-- Free estimate requests
+A hometown hardware store's site with store hours that show if they're open right now, a quote request form for material lists, and a page for every department.
 
-Visit midwaymcd.com (opens in a new tab)
+- Live open/closed hours
+- Quote requests
+- Department pages
 
-Self storage · Lovell, WY
-
-### Midway Storage
-
-A storage site for drive-up units on US-310, from a garage clean-out up to a 14×45 that fits a 40-foot fifth wheel. Every size is drawn as a floor plan to the same scale with its price and whether it’s open or on a waitlist, and renters rent and pay online.
-
-- Floor plans drawn to scale
-- Open or waitlist on every size
-- Rent & pay online
-
-Visit midwaystoragewy.com (opens in a new tab)
-
-In-ground trampoline kits · Orem, UT
-
-### TrampKit
-
-An online store for in-ground trampoline kits and retaining wall panels. Families shop every kit and add it to the cart, landscapers order through their own wholesale accounts, and each kit has install instructions in English and Spanish with videos.
-
-- Online store
-- Wholesale dealer accounts
-- English & Spanish install guides
-
-Visit trampkit.com (opens in a new tab)
+Visit kbhardwarelumber.com (opens in a new tab)
 
 Case studies: KB Hardware & Lumber · Blaze Home Loans · 208 Trailer Rentals & Moving
 

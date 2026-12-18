@@ -501,6 +501,14 @@ p { margin: 0; }
   .work-card--flip .work-shot { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .work-shot { transition: none; } }
+/* Work grid: two compact cards per row on wider screens, so adding sites doesn't add much scrolling. */
+.work-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 72px) clamp(28px, 4vw, 48px); align-items: start; }
+.work-list--grid .work-card { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.work-list--grid .work-card .work-shot { order: 0; box-shadow: 0 34px 60px -34px rgba(6, 8, 12, .5), 0 0 0 1px rgba(6, 8, 12, .06); }
+.work-list--grid .work-body h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); margin: 8px 0 10px; }
+.work-list--grid .work-tags { margin: 16px 0 20px; }
+.work-list--grid .work-tags li { font-size: .8rem; padding: 5px 11px; }
+@media (max-width: 720px) { .work-list--grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Work cards: the site's animation loop plays over its screenshot (work-video.js) */
 .work-media { position: relative; }

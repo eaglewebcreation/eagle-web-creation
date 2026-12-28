@@ -258,6 +258,14 @@ html.scroll-fast [data-reveal] { transition: none !important; }
 .work-link { font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; overflow-wrap: anywhere; }
 .work-link::after { content: " \2197"; }
 
+/* Work grid: two compact cards per row on wider screens, so adding sites doesn't add much scrolling. */
+.work--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 72px) clamp(28px, 4vw, 48px); align-items: start; }
+.work--grid .work-card { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.work--grid .work-card .work-shot { order: 0; box-shadow: 0 34px 60px -34px rgba(6, 8, 12, .5), 0 0 0 1px rgba(6, 8, 12, .06); }
+.work--grid .work-body h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); margin: 8px 0 10px; }
+.work--grid .work-tags { margin: 16px 0 20px; }
+.work--grid .work-tags li { font-size: .8rem; padding: 5px 11px; }
+@media (max-width: 720px) { .work--grid { grid-template-columns: minmax(0, 1fr); } }
 .work-more { margin-top: clamp(48px, 6vw, 80px); display: flex; justify-content: center; }
 
 /* Work cards: the site's animation loop plays over its screenshot (work-video.js) */

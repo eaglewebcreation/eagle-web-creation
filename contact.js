@@ -18,7 +18,7 @@
    the EMS, which saves text consent = yes with the date and source "Website form" on the
    contact. Unchecked sends nothing about consent. The old CRM gets no consent field. */
 (function () {
-  var ENDPOINT = "https://formsubmit.co/ajax/eaglewebcreation@gmail.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/talon@eaglewebcreation.com";
   var WAIT_MS = 12000;
   var BACKUP = "<a href=\"mailto:talon@eaglewebcreation.com\">talon@eaglewebcreation.com</a> or call <a href=\"tel:+13072548972\">307-254-8972</a>";
   var CRM = "https://crm.eaglewebcreation.com/intake.php";

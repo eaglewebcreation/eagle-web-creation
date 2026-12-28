@@ -34,3 +34,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
 Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+
+# Always show the newest version: browsers check with the server on every visit
+<IfModule mod_headers.c>
+  Header unset Expires
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>

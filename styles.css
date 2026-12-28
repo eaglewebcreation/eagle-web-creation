@@ -655,3 +655,7 @@ p { margin: 0; }
 .legal-page ul { display: grid; gap: 8px; padding-left: 1.2em; color: var(--muted); }
 .legal-page li strong, .legal-page p strong { color: var(--ink); }
 .legal-page .legal-date { font-size: var(--step--1); }
+
+/* Town pages: nearby work cards (same cards as the Work page, with h3 names under the section heading) */
+.work-list--grid .work-body h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.02; text-transform: uppercase; font-style: italic; margin: 8px 0 10px; }
+.work-body .work-case { margin-top: 16px; }

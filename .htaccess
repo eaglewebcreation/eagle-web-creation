@@ -32,3 +32,12 @@ DirectoryIndex index.html
 
 # Missing pages show the site's own 404 page (it is marked noindex)
 ErrorDocument 404 /404.html
+
+# Always show the newest version: browsers check with the server on every visit
+<IfModule mod_headers.c>
+  Header unset Expires
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>

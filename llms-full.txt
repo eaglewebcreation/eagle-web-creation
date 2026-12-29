@@ -122,6 +122,18 @@ Ask me about any of these when we talk.
 
 A few of the websites I've built. Take a look, then picture yours.
 
+Asphalt paving & repair · Cody, WY
+
+#### Quality Asphalt Paving
+
+A site for a family-owned paving company in business since 1997. A paving truck lays the road down the side of the page as you scroll, and customers pick their type of job and ask for a free estimate.
+
+- Scroll-along paving truck
+- Photos of finished jobs
+- Free estimate requests
+
+Visit qap-inc.com (opens in a new tab)
+
 In-ground trampoline kits · Orem, UT
 
 #### TrampKit
@@ -157,18 +169,6 @@ One company, every step: a site for an excavation, concrete and shop-building cr
 - Free estimate requests
 
 Visit midwaymcd.com (opens in a new tab)
-
-Heated shop for rent · Lovell, WY
-
-#### Midway Ventures
-
-A rental site for a heated 36×45 shop on US-310. The shop is drawn to scale right in the hero, every feature is spelled out, renters can rent it online, and each nearby town has its own page.
-
-- Scale drawing of the shop
-- Rent online
-- Pages for nearby towns
-
-Visit midwayventuresllc.com (opens in a new tab)
 
 See all my work
 
@@ -236,6 +236,18 @@ Work
 ## Recent work
 
 Websites I've built for businesses. Click any of them to see the live site.
+
+Asphalt paving & repair · Cody, WY
+
+### Quality Asphalt Paving
+
+A site for a family-owned paving company in business since 1997. A paving truck lays the road down the side of the page as you scroll, and customers pick their type of job and ask for a free estimate.
+
+- Scroll-along paving truck
+- Photos of finished jobs
+- Free estimate requests
+
+Visit qap-inc.com (opens in a new tab)
 
 In-ground trampoline kits · Orem, UT
 

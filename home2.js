@@ -70,7 +70,7 @@
       el.textContent = "0";
       var t0 = performance.now(), dur = 1100;
       (function tick(t) {
-        var k = Math.min(1, (t - t0) / dur);
+        var k = Math.max(0, Math.min(1, (t - t0) / dur)); // the first frame can be stamped before t0: never go below 0
         el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
         if (k < 1) requestAnimationFrame(tick);
       })(t0);

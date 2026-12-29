@@ -4,8 +4,9 @@
    nothing is delivered until that link is clicked.
    FormSubmit sometimes delivers the email but answers the page very slowly, so after
    WAIT_MS the visitor gets a thank-you (with a backup way to reach me) instead of a
-   stuck, greyed-out button. The slow request is then cancelled, because a hung
-   request can get resent and land in the inbox more than once.
+   stuck, greyed-out button. The send itself is never cancelled, because a cancelled one
+   may never arrive, and keepalive lets it finish if they leave the page. If FormSubmit
+   turns it down after the thank-you, the note changes to say so.
    Spam trap: FormSubmit's ajax endpoint ignores its _honey field, so the check is done
    here. If the hidden field is filled (a bot), nothing is sent and the bot just sees
    the normal thank-you.
@@ -112,8 +113,8 @@
     if (data.has("sms_consent")) { data.delete("sms_consent"); data.set("Text messages", "Yes, agreed to texts (checkbox)"); }
     sendToCrm();
     sendToEms();
-    var ctrl = window.AbortController ? new AbortController() : null;
     var settled = false;
+    var slow = false;
     sending = true;
     btn.disabled = true;
 
@@ -129,17 +130,18 @@
     }
 
     var timer = setTimeout(function () {
-      if (ctrl) ctrl.abort();
+      slow = true;
       finish("Thanks! Your message is on its way. If you don't hear back within one business day, email " + BACKUP + ".", true);
     }, WAIT_MS);
 
-    fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+    fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" }, keepalive: true })
       .then(function (r) {
         if (!r.ok) throw new Error();
         finish("Thanks! I'll get back to you within one business day.", true);
       })
       .catch(function () {
-        finish("That didn't go through. Please email " + BACKUP + ".", false);
+        var failed = "That didn't go through. Please email " + BACKUP + ".";
+        if (slow) note.innerHTML = failed; else finish(failed, false);
       });
   });
 })();

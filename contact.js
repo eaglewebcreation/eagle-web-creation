@@ -28,12 +28,12 @@
   var EMS = "https://ems.eaglewebcreation.com/api/forms/qrgvbbkkhyzw8cmmozgdjigtdh2sydja";
   // "Ask about this" buttons on Pricing -> CRM build / plan
   var ABOUT_BUILD = { "1-5 page website": "small", "6-10 page website": "large" };
-  var ABOUT_PLAN = { "Starter plan": "starter", "Growth plan": "growth", "Local SEO plan": "seo", "Regional Pro plan": "regional" };
+  var ABOUT_PLAN = { "Starter plan": "starter", "Local SEO plan": "seo", "Regional Pro plan": "regional" };
   var form = document.getElementById("contact-form");
   if (!form) return;
   var note = document.getElementById("contact-note");
   var about = "";
-  // Coming from an "Ask about this" button on Pricing: /contact?about=Growth%20plan
+  // Coming from an "Ask about this" button on Pricing: /contact?about=Local%20SEO%20plan
   try {
     about = (new URLSearchParams(location.search).get("about") || "").slice(0, 80);
     if (about && form.elements["message"] && !form.elements["message"].value) {

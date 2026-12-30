@@ -419,27 +419,15 @@ Ask about this: Starter plan
 
 I’ll get back to you within one business day.
 
-Growth
-
-$150/mo
-
-Everything in Starter, plus: Help getting found and reviewed on Google.
-
-- 1 hour of edits a month
-- Google Business Profile kept current: hours, photos, services
-- Replies to your Google reviews
-
-Ask about this: Growth plan
-
-I’ll get back to you within one business day.
-
 Local SEO
 
 $275/mo
 
-Everything in Growth, plus: Ongoing work to move you up in search.
+Everything in Starter, plus: Ongoing work to get found on Google and move you up in search.
 
 - 2 hours of edits a month
+- Google Business Profile kept current: hours, photos, services
+- Replies to your Google reviews
 - Seasonal updates to your site
 - Rankings tracked for your top local searches
 - Page titles, descriptions and speed tuned for search
@@ -688,7 +676,7 @@ A 1-5 page website is $800 and fits local small businesses that work within abou
 
 #### What does website management cost?
 
-Every site comes with a monthly plan. Starter is $75 a month and covers hosting, SSL, backups, security updates, uptime checks, domain renewal and 30 minutes of edits. Growth is $150 a month and adds 1 hour of edits, Google Business Profile upkeep and replies to your Google reviews. Local SEO is $275 a month and adds 2 hours of edits, seasonal updates, ranking tracking, search tuning, directory listings, Search Console fixes and a monthly report with a 15-minute call. Regional Pro is $425 a month and adds 4 hours of edits, priority updates within 24 hours on business days, a new service or town page and a project showcase or blog post each month, rankings tracked across your full service area, a monthly check on how you compare to local competitors, a 30-minute call to go over your report and a plan each quarter for which services to push next. Extra work beyond your plan is $100 per hour, billed in full hours.
+Every site comes with a monthly plan. Starter is $75 a month and covers hosting, SSL, backups, security updates, uptime checks, domain renewal and 30 minutes of edits. Local SEO is $275 a month and adds 2 hours of edits, Google Business Profile upkeep, replies to your Google reviews, seasonal updates, ranking tracking, search tuning, directory listings, Search Console fixes and a monthly report with a 15-minute call. Regional Pro is $425 a month and adds 4 hours of edits, priority updates within 24 hours on business days, a new service or town page and a project showcase or blog post each month, rankings tracked across your full service area, a monthly check on how you compare to local competitors, a 30-minute call to go over your report and a plan each quarter for which services to push next. Extra work beyond your plan is $100 per hour, billed in full hours.
 
 #### When do I need a website consultation?
 
@@ -982,7 +970,7 @@ Electricians, welders, builders and repair shops. Locals search for who to call,
 
 As the Park County seat, Cody has the Buffalo Bill Center of the West, Yellowstone Regional Airport and the Cody Stampede Rodeo every July 1–4. That keeps searches busy all summer with people who’ve never been here, and they pick where to eat, stay and shop from a phone.
 
-I mark up your business details so Google and AI assistants can recommend you, and the Growth plan keeps your Google Business Profile current through the busy season.
+I mark up your business details so Google and AI assistants can recommend you, and the Local SEO plan keeps your Google Business Profile current through the busy season.
 
 ### From a client
 
@@ -1224,7 +1212,7 @@ Hours and specials for locals, plus updates when the Big Horn County Fair brings
 
 As the county seat, Basin sees people from every corner of Big Horn County. Its economy includes bentonite mining, farming, sugar beet and bean processing and tourism, and the county fair is held here each summer.
 
-If you want to show up on the map for nearby searches, the Growth plan keeps your Google Business Profile current.
+If you want to show up on the map for nearby searches, the Local SEO plan keeps your Google Business Profile current.
 
 ### From a client
 
@@ -1340,7 +1328,7 @@ Menus, hours and directions for visitors walking from Hot Springs State Park.
 
 Thermopolis is the Hot Springs County seat, and tourism is a big part of the economy here. Hot Springs State Park and the Big Spring, which the town calls the world’s largest mineral hot spring, draw visitors, along with the Wyoming Dinosaur Center. The Gift of the Waters Pageant is held at the Big Spring the first weekend in August.
 
-Your business details get marked up so Google and AI assistants can recommend you to someone planning a trip, and the Growth plan keeps your Google Business Profile current.
+Your business details get marked up so Google and AI assistants can recommend you to someone planning a trip, and the Local SEO plan keeps your Google Business Profile current.
 
 ### From a client
 
@@ -1514,7 +1502,7 @@ Hours, a menu or service list, and one-tap directions, so locals and travelers p
 
 It’s a working town in Yellowstone County, built around the refinery and the rail yard. People here search for practical things: who can fix it, who has it in stock, who’s open now. I build sites that answer those questions in the first screen.
 
-If you want to show up on the map when someone nearby searches, the Growth plan keeps your Google Business Profile current.
+If you want to show up on the map when someone nearby searches, the Local SEO plan keeps your Google Business Profile current.
 
 ### From a client
 
@@ -1638,7 +1626,7 @@ Menus, hours that change with the season, and events like rodeo week, all easy f
 
 Red Lodge is the Carbon County seat, and tourism is a big part of the economy. The Beartooth Highway usually opens Memorial Day weekend and closes in mid-October, and the Home of Champions Rodeo fills town around the Fourth of July. Visitors plan from far away, so your site has to answer their questions before they arrive.
 
-I set up your business details so Google and AI assistants can recommend you, and the Growth plan keeps your Google Business Profile current through the seasons.
+I set up your business details so Google and AI assistants can recommend you, and the Local SEO plan keeps your Google Business Profile current through the seasons.
 
 ### From a client
 
@@ -1778,7 +1766,7 @@ What they need before they arrive: what you offer, when you’re open, where you
 
 #### Can you help me show up for Yellowstone trip searches?
 
-Yes. I write your pages around what visitors actually search for, and the Growth plan keeps your Google Business Profile up to date.
+Yes. I write your pages around what visitors actually search for, and the Local SEO plan keeps your Google Business Profile up to date.
 
 #### Can I update my site in the off season?
 

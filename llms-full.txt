@@ -126,7 +126,7 @@ Race training app · Online
 
 #### DuoForm
 
-An app site for DuoForm, a training app for HYROX-style and Ironman-style races. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
+An app site for DuoForm, a training app for hybrid fitness races and triathlons. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
 
 - Scroll-along training timeline
 - App screens built in the page
@@ -241,7 +241,7 @@ Race training app · Online
 
 ### DuoForm
 
-An app site for DuoForm, a training app for HYROX-style and Ironman-style races. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
+An app site for DuoForm, a training app for hybrid fitness races and triathlons. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
 
 - Scroll-along training timeline
 - App screens built in the page

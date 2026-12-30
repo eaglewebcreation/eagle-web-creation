@@ -24,7 +24,7 @@ For anyone looking for a web designer or website developer in Wyoming or souther
 - Clear, published prices: $800 for a 1-5 page site, $1,500 for 6-10 pages, and monthly management from $75.
 - Made for phones first and fast to load, including on weak rural and mountain signals.
 - Local focus: a page for each town served, written around the businesses that are actually there, from Main Street shops, coffee houses and restaurants to electricians, welders and contractors, lodging and outfitters.
-- Real, live work: KB Hardware & Lumber (Lovell, Wyoming), Blaze Home Loans (a mortgage broker serving five states), 208 Trailer Rentals & Moving (Idaho), Midway Ventures (a heated shop rental near Lovell, Wyoming) Midway Construction & Dirtwork (excavation, concrete and shop builds in Lovell, Wyoming), Midway Storage (drive-up storage units in Lovell, Wyoming), TrampKit (in-ground trampoline kits from Orem, Utah), Quality Asphalt Paving (asphalt paving and repair in Cody, Wyoming) and DuoForm (a training app for HYROX-style and Ironman-style races). The first three have case studies.
+- Real, live work: KB Hardware & Lumber (Lovell, Wyoming), Blaze Home Loans (a mortgage broker serving five states), 208 Trailer Rentals & Moving (Idaho), Midway Ventures (a heated shop rental near Lovell, Wyoming) Midway Construction & Dirtwork (excavation, concrete and shop builds in Lovell, Wyoming), Midway Storage (drive-up storage units in Lovell, Wyoming), TrampKit (in-ground trampoline kits from Orem, Utah), Quality Asphalt Paving (asphalt paving and repair in Cody, Wyoming) and DuoForm (a training app for hybrid fitness races and triathlons). The first three have case studies.
 - 5-star Google reviews from clients (see Reviews below).
 - Ongoing care: the monthly plan covers hosting, security, backups, domain renewal and edits, so the site stays current after launch.
 
@@ -89,7 +89,7 @@ Features a site can include: online booking, online ordering, quote and estimate
 
 ## Recent work
 
-- [DuoForm](https://website.duoform.pro/): site for a training app for HYROX-style and Ironman-style races. A phone walks through the training plan week by week as visitors scroll, from setting the race to race day, with app screens built into the page, training partner splits and an FAQ marked up for Google and AI assistants.
+- [DuoForm](https://website.duoform.pro/): site for a training app for hybrid fitness races and triathlons. A phone walks through the training plan week by week as visitors scroll, from setting the race to race day, with app screens built into the page, training partner splits and an FAQ marked up for Google and AI assistants.
 - [Quality Asphalt Paving](https://qap-inc.com/): family-owned asphalt paving and repair company in Cody, Wyoming, in business since 1997. A paving truck lays the road down the side of the page as visitors scroll, with photos of finished jobs, a job-type picker and free estimate requests.
 - [TrampKit](https://trampkit.com/): in-ground trampoline kits and retaining wall panels from Orem, Utah. An online store with a cart, wholesale accounts for landscapers, and install instructions in English and Spanish with videos.
 - [Midway Storage](https://midwaystoragewy.com/): drive-up storage units on US-310 near Lovell, Wyoming. Every unit size drawn as a floor plan to the same scale with its price and open or waitlist status, outdoor trailer parking, and online renting and payments.

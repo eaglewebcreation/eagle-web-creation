@@ -470,6 +470,7 @@ p { margin: 0; }
 @media (min-width: 1080px) {
   .tiers--plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tiers--plans .tier { padding: 24px 20px; }
+  .tiers--plans .tier .fit strong { font-size: .8125rem; letter-spacing: .04em; } /* keeps "Everything in ..., plus" on one line */
 }
 
 /* Pricing: add-on cards (same card as the plans, with the add-on's name as a heading) */

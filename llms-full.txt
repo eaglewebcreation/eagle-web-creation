@@ -122,6 +122,18 @@ Ask me about any of these when we talk.
 
 A few of the websites I've built. Take a look, then picture yours.
 
+Race training app · Online
+
+#### DuoForm
+
+An app site for DuoForm, a training app for HYROX-style and Ironman-style races. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
+
+- Scroll-along training timeline
+- App screens built in the page
+- FAQ for Google & AI
+
+Visit website.duoform.pro (opens in a new tab)
+
 Asphalt paving & repair · Cody, WY
 
 #### Quality Asphalt Paving
@@ -157,18 +169,6 @@ A storage site for drive-up units on US-310, from a garage clean-out up to a 14�
 - Rent & pay online
 
 Visit midwaystoragewy.com (opens in a new tab)
-
-Excavation, concrete & shop builds · Lovell, WY
-
-#### Midway Construction & Dirtwork
-
-One company, every step: a site for an excavation, concrete and shop-building crew in Lovell. Visitors drag a slider to build a shop job layer by layer, from dig and grade to the finished driveway, check off how many outfits their job would need, and call, text or send the details for a free estimate.
-
-- Drag-to-build job diagram
-- “How many outfits?” checklist
-- Free estimate requests
-
-Visit midwaymcd.com (opens in a new tab)
 
 See all my work
 
@@ -236,6 +236,18 @@ Work
 ## Recent work
 
 Websites I've built for businesses. Click any of them to see the live site.
+
+Race training app · Online
+
+### DuoForm
+
+An app site for DuoForm, a training app for HYROX-style and Ironman-style races. A phone walks through the plan week by week as you scroll, from setting the race to race day, with training partner splits and an FAQ.
+
+- Scroll-along training timeline
+- App screens built in the page
+- FAQ for Google & AI
+
+Visit website.duoform.pro (opens in a new tab)
 
 Asphalt paving & repair · Cody, WY
 

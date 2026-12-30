@@ -28,7 +28,7 @@
   var EMS = "https://ems.eaglewebcreation.com/api/forms/qrgvbbkkhyzw8cmmozgdjigtdh2sydja";
   // "Ask about this" buttons on Pricing -> CRM build / plan
   var ABOUT_BUILD = { "1-5 page website": "small", "6-10 page website": "large" };
-  var ABOUT_PLAN = { "Starter plan": "starter", "Growth plan": "growth", "Local SEO plan": "seo" };
+  var ABOUT_PLAN = { "Starter plan": "starter", "Growth plan": "growth", "Local SEO plan": "seo", "Regional Pro plan": "regional" };
   var form = document.getElementById("contact-form");
   if (!form) return;
   var note = document.getElementById("contact-note");

@@ -464,6 +464,15 @@ p { margin: 0; }
   .nav::-webkit-scrollbar { display: none; }
 }
 
+/* Pricing: the four monthly plans. One column on phones, two by two on tablets, four in a row on computers */
+.tiers--plans { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .tiers--plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1120px) {
+  .tiers--plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tiers--plans .tier { padding: 24px 20px; }
+  .tiers--plans .tier .fit strong { font-size: .8125rem; letter-spacing: .04em; } /* keeps "Everything in ..., plus" on one line */
+}
+
 /* Pricing: add-on cards (same card as the plans, with the add-on's name as a heading) */
 .tiers--addons { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .tiers--addons .tier h3 { font-size: var(--step-1); line-height: 1.15; }

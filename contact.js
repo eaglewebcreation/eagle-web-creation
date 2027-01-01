@@ -10,19 +10,16 @@
    Spam trap: FormSubmit's ajax endpoint ignores its _honey field, so the check is done
    here. If the hidden field is filled (a bot), nothing is sent and the bot just sees
    the normal thank-you.
-   CRM: the same fields are also posted to the Eagle Web CRM (intake.php) so every lead
-   shows up there as a New business. That copy is fire-and-forget with an 8s timeout:
-   FormSubmit stays the backup, and a CRM problem never changes what the visitor sees.
-   EMS: the lead is also posted to the Eagle Management System (ems.eaglewebcreation.com),
-   the same fire-and-forget way. It's a plain form post with no-cors, so it also works from
+   EMS: the lead is also posted to the Eagle Management System (ems.eaglewebcreation.com).
+   That copy is fire-and-forget with an 8s timeout: FormSubmit stays the backup, and an EMS
+   problem never changes what the visitor sees. It's a plain form post with no-cors, so it also works from
    the test site. The optional SMS consent box (contact and quote forms only) goes ONLY to
    the EMS, which saves text consent = yes with the date and source "Website form" on the
-   contact. Unchecked sends nothing about consent. The old CRM gets no consent field. */
+   contact. Unchecked sends nothing about consent. */
 (function () {
   var ENDPOINT = "https://formsubmit.co/ajax/eaglewebcreation@gmail.com";
   var WAIT_MS = 12000;
   var BACKUP = "<a href=\"mailto:talon@eaglewebcreation.com\">talon@eaglewebcreation.com</a> or call <a href=\"tel:+13072548972\">307-254-8972</a>";
-  var CRM = "https://crm.eaglewebcreation.com/intake.php";
   var CRM_WAIT_MS = 8000;
   // Eagle Web Creation's public website-form address in the EMS (Settings > Website form)
   var EMS = "https://ems.eaglewebcreation.com/api/forms/qrgvbbkkhyzw8cmmozgdjigtdh2sydja";
@@ -48,25 +45,8 @@
     if (!el) return "";
     return String(el.value || "").trim();
   }
-  // Copy of the lead for the CRM. Never waits on it and never shows its errors.
-  function sendToCrm() {
-    try {
-      if (!window.fetch) return;
-      var lead = {
-        name: field("name"), business: field("business"), phone: field("phone"), email: field("email"),
-        website: field("website"), business_type: field("business_type"), style: field("style"),
-        photos: field("photos"), message: field("message"), about: about,
-        build: field("build") || ABOUT_BUILD[about] || "", plan: field("plan") || ABOUT_PLAN[about] || "",
-        source: form.querySelector("input[name=style]") ? "website-quote" : "website-contact"
-      };
-      var c = window.AbortController ? new AbortController() : null;
-      var t = setTimeout(function () { if (c) c.abort(); }, CRM_WAIT_MS);
-      fetch(CRM, { method: "POST", mode: "cors", credentials: "omit", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead), signal: c ? c.signal : undefined })
-        .then(function () { clearTimeout(t); }, function () { clearTimeout(t); });
-    } catch (e) {}
-  }
   // Copy of the lead for the EMS, with the SMS consent box when it's ticked.
+  // Never waits on it and never shows its errors.
   function sendToEms() {
     try {
       if (!window.fetch || !window.URLSearchParams) return;
@@ -111,7 +91,6 @@
     data.delete("_honey");
     ["build", "plan"].forEach(function (k) { if (data.has(k)) { var l = label(k); if (l) data.set(k, l); else data.delete(k); } });
     if (data.has("sms_consent")) { data.delete("sms_consent"); data.set("Text messages", "Yes, agreed to texts (checkbox)"); }
-    sendToCrm();
     sendToEms();
     var settled = false;
     var slow = false;
